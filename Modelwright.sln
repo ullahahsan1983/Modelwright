@@ -1,0 +1,59 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9E57F370-51A4-40B5-8D0A-BDDC8927BBAE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modelwright", "src\Modelwright\Modelwright.csproj", "{09D5A2C3-354A-4ED9-8353-D3EF77787D67}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modelwright.CSharp", "src\Modelwright.CSharp\Modelwright.CSharp.csproj", "{EDE4175D-4051-4F30-AB6E-A9DA55308459}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{BB377F68-A821-421F-8F12-A49BB3692A4C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modelwright.Samples.Basic", "samples\Modelwright.Samples.Basic\Modelwright.Samples.Basic.csproj", "{A567815F-36CA-47D8-8902-D5E710290F0F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{C4186332-D497-4EA0-A22F-6B203CEDCF6B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modelwright.Tests", "tests\Modelwright.Tests\Modelwright.Tests.csproj", "{C8C45539-19A5-403D-8F4D-6DC5A4670299}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modelwright.AutoMapper", "src\Modelwright.AutoMapper\Modelwright.AutoMapper.csproj", "{6E645C83-0D08-4FA7-9385-4E6B429B223C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{09D5A2C3-354A-4ED9-8353-D3EF77787D67}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09D5A2C3-354A-4ED9-8353-D3EF77787D67}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09D5A2C3-354A-4ED9-8353-D3EF77787D67}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09D5A2C3-354A-4ED9-8353-D3EF77787D67}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDE4175D-4051-4F30-AB6E-A9DA55308459}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDE4175D-4051-4F30-AB6E-A9DA55308459}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDE4175D-4051-4F30-AB6E-A9DA55308459}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDE4175D-4051-4F30-AB6E-A9DA55308459}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A567815F-36CA-47D8-8902-D5E710290F0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A567815F-36CA-47D8-8902-D5E710290F0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A567815F-36CA-47D8-8902-D5E710290F0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A567815F-36CA-47D8-8902-D5E710290F0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C8C45539-19A5-403D-8F4D-6DC5A4670299}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8C45539-19A5-403D-8F4D-6DC5A4670299}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8C45539-19A5-403D-8F4D-6DC5A4670299}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8C45539-19A5-403D-8F4D-6DC5A4670299}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E645C83-0D08-4FA7-9385-4E6B429B223C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E645C83-0D08-4FA7-9385-4E6B429B223C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E645C83-0D08-4FA7-9385-4E6B429B223C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E645C83-0D08-4FA7-9385-4E6B429B223C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{09D5A2C3-354A-4ED9-8353-D3EF77787D67} = {9E57F370-51A4-40B5-8D0A-BDDC8927BBAE}
+		{EDE4175D-4051-4F30-AB6E-A9DA55308459} = {9E57F370-51A4-40B5-8D0A-BDDC8927BBAE}
+		{A567815F-36CA-47D8-8902-D5E710290F0F} = {BB377F68-A821-421F-8F12-A49BB3692A4C}
+		{C8C45539-19A5-403D-8F4D-6DC5A4670299} = {C4186332-D497-4EA0-A22F-6B203CEDCF6B}
+		{6E645C83-0D08-4FA7-9385-4E6B429B223C} = {9E57F370-51A4-40B5-8D0A-BDDC8927BBAE}
+	EndGlobalSection
+EndGlobal

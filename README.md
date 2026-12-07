@@ -1,0 +1,87 @@
+# Modelwright
+
+Fluent, code-first contract (DTO) modelling with pluggable generators.
+
+Describe what your public contract looks like with a type-safe fluent API kept **outside** your
+domain model. Modelwright resolves it into an intermediate representation (IR), validates it, and
+generates committed, reviewable artifacts, starting with C# DTO classes. A verify mode fails CI
+when the generated output is out of date.
+
+- **Opt-in exposure:** nothing is public unless a profile declares it.
+- **Deterministic order:** contract order is the declaration order, rendered as serializer order
+  attributes (Newtonsoft.Json or System.Text.Json).
+- **Clean domain models:** no exposure or serialization attributes on source types.
+- **Versioned profiles:** `V2 : V1` declares only the differences.
+- **Extensible:** conventions, type mappings, validators, emitters and serializer dialects are pluggable.
+
+> Status: `0.1.0-alpha`: milestone M1 and the AutoMapper part of M4. See [docs/plan.md](docs/plan.md) for the roadmap.
+
+## 30-second example
+
+```csharp
+public class OrdersV1 : ModelProfile
+{
+    protected override void Configure(ProfileBuilder profile)
+    {
+        profile.MapType<byte[], string>();
+
+        profile.Model<Order>(m =>
+        {
+            m.Doc("A customer order.");
+            m.Properties(x => x.Id, x => x.OrderNumber, x => x.Status);
+            m.Property(x => x.TotalAmount).As("Total").Required();
+            m.Properties(x => x.Customer, x => x.Lines);
+        });
+
+        profile.Model<Customer>(m => m.Properties(x => x.Id, x => x.Name));
+        profile.Model<OrderLine>(m => m.Named("Line").Properties(x => x.Sku, x => x.Quantity));
+    }
+}
+
+var result = new ModelwrightRunner(repositoryRoot)
+    .Add(new OrdersV1(), job => job.Emit(
+        new CSharpEmitter(o => { o.Namespace = "Acme.Api.V1"; o.Dialect = SerializerDialects.SystemTextJson; }),
+        "src/Acme.Api/Contracts/V1"))
+    .Run(RunMode.Write);   // or RunMode.Verify in CI
+
+result.ThrowIfFailed();
+```
+
+## Packages
+
+| Package | Purpose |
+|---|---|
+| `Modelwright` | Profiles, builder, IR, conventions, validators, runner. No dependencies. |
+| `Modelwright.CSharp` | C# DTO emitter with Newtonsoft.Json / System.Text.Json dialects. |
+| `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. |
+
+JSON schema, TypeScript and Mapster emitters are planned, see the roadmap.
+
+## Documentation
+
+- [Getting started](docs/getting-started.md)
+- [Concepts](docs/concepts.md)
+- [Ordering and naming](docs/ordering-and-naming.md)
+- [C# emitter](docs/emitters/csharp.md)
+- [AutoMapper emitter](docs/emitters/automapper.md)
+- [CI integration](docs/ci-integration.md)
+- [Diagnostics](docs/diagnostics.md)
+- [Design and roadmap](docs/plan.md)
+- Runnable sample: [samples/Modelwright.Samples.Basic](samples/Modelwright.Samples.Basic)
+
+## Building
+
+```
+dotnet test Modelwright.sln
+```
+
+## Packing
+
+```
+dotnet pack Modelwright.sln -c Release -o artifacts/packages
+```
+
+This writes `Modelwright`, `Modelwright.CSharp` and `Modelwright.AutoMapper` packages to
+`artifacts/packages`, which can serve as a local package source. The version comes from
+`VersionPrefix` / `VersionSuffix` in `Directory.Build.props`. NuGet caches packages by version:
+raise the version for every pack a consumer should pick up.

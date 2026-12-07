@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Modelwright.CSharp</PackageId>
+    <RootNamespace>Modelwright.CSharp</RootNamespace>
+    <Description>C# DTO emitter for Modelwright, with Newtonsoft.Json and System.Text.Json dialects.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Modelwright\Modelwright.csproj" />
+  </ItemGroup>
+</Project>

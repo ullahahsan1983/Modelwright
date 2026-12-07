@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- An unreachable package feed must not fail the build (vulnerability audit lookup). -->
+    <NoWarn>$(NoWarn);NU1900</NoWarn>
+    <Deterministic>true</Deterministic>
+    <IsPackable>false</IsPackable>
+
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionSuffix>alpha</VersionSuffix>
+    <Authors>Modelwright contributors</Authors>
+    <Product>Modelwright</Product>
+    <Description>Fluent, code-first contract (DTO) modelling with pluggable generators.</Description>
+    <PackageTags>dto;contract;code-generation;fluent;api</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>
