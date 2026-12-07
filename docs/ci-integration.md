@@ -15,7 +15,7 @@ Share the runner setup between the write entry point and a test:
 public class ContractsAreUpToDate
 {
     [Fact]
-    public void Generated_contracts_match_profiles() =>
+    public void Verify_GeneratedContracts_MatchProfiles() =>
         MyContracts.CreateRunner(FindRepositoryRoot()).Verify().ThrowIfFailed();
 }
 ```

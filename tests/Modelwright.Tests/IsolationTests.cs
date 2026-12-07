@@ -19,7 +19,7 @@ public class IsolationTests
 
     [Theory]
     [MemberData(nameof(LibraryAssemblies))]
-    public void Library_references_only_the_BCL_and_Modelwright(string assemblyName)
+    public void LibraryAssembly_References_OnlyBclAndModelwright(string assemblyName)
     {
         var references = Assembly.Load(assemblyName).GetReferencedAssemblies().Select(a => a.Name!).ToList();
 

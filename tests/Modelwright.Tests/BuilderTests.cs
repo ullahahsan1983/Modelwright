@@ -7,7 +7,7 @@ namespace Modelwright.Tests;
 public class BuilderTests
 {
     [Fact]
-    public void Properties_follow_declaration_order_and_orders_are_one_based()
+    public void Build_DeclaredProperties_FollowDeclarationOrderFromOne()
     {
         var set = Contracts.BuildClean(p => p.Model<Order>(m =>
         {
@@ -22,7 +22,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void Declaring_a_member_again_amends_it_without_moving_it()
+    public void Property_DeclaredAgain_AmendsWithoutMoving()
     {
         var set = Contracts.BuildClean(p =>
         {
@@ -39,7 +39,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void Placement_hints_move_properties()
+    public void Build_PlacementHints_MoveProperties()
     {
         var set = Contracts.BuildClean(p => p.Model<Order>(m =>
         {
@@ -53,7 +53,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void Placement_anchor_can_be_a_contract_name()
+    public void Build_PlacementAnchorByContractName_Resolves()
     {
         var set = Contracts.BuildClean(p => p.Model<Order>(m =>
         {
@@ -66,7 +66,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void Missing_placement_anchor_is_an_error()
+    public void Build_MissingPlacementAnchor_ReportsError()
     {
         var (_, bag) = Contracts.Build(p => p.Model<Order>(m =>
         {
@@ -78,7 +78,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void Remove_drops_declared_properties()
+    public void Remove_DeclaredProperties_DropsThem()
     {
         var set = Contracts.BuildClean(p => p.Model<Order>(m =>
         {
@@ -90,7 +90,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void Computed_properties_have_no_source_member()
+    public void Build_ComputedProperty_HasNoSourceMember()
     {
         var set = Contracts.BuildClean(p => p.Model<Order>(m =>
         {
@@ -104,7 +104,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void IncludeAll_appends_undeclared_members_base_first_and_honours_exclusions()
+    public void IncludeAll_UndeclaredMembers_AppendsBaseFirstAndHonoursExclusions()
     {
         var (set, bag) = Contracts.Build(p =>
         {
@@ -127,7 +127,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void IncludeAll_uses_the_hiding_member_at_the_base_position()
+    public void IncludeAll_HidingMember_UsesBasePosition()
     {
         var set = Contracts.BuildClean(p => p.Model<Hiding>(m => m.IncludeAll()));
 
@@ -137,7 +137,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void Invalid_member_expression_is_reported_as_configuration_failure()
+    public void Build_InvalidMemberExpression_ReportsConfigurationFailure()
     {
         var (set, bag) = Contracts.Build(p => p.Model<Order>(m => m.Property(x => x.Number.Length)));
 
@@ -146,7 +146,7 @@ public class BuilderTests
     }
 
     [Fact]
-    public void Derived_profiles_amend_base_configuration()
+    public void Build_DerivedProfile_AmendsBaseConfiguration()
     {
         var set = Contracts.BuildClean(new V2());
 

@@ -18,7 +18,7 @@ public class RunnerTests
     private static void OrderWithId(ProfileBuilder p) => p.Model<Order>(m => m.Property(x => x.Id));
 
     [Fact]
-    public void Write_creates_then_reports_unchanged()
+    public void Write_RepeatedRun_CreatesThenReportsUnchanged()
     {
         var fs = new InMemoryFileSystem();
 
@@ -32,7 +32,7 @@ public class RunnerTests
     }
 
     [Fact]
-    public void Verify_reports_missing_and_outdated_without_writing()
+    public void Verify_MissingAndOutdatedFiles_ReportsWithoutWriting()
     {
         var fs = new InMemoryFileSystem();
 
@@ -52,7 +52,7 @@ public class RunnerTests
     }
 
     [Fact]
-    public void Line_ending_differences_are_not_changes()
+    public void Verify_LineEndingDifferences_AreNotChanges()
     {
         var fs = new InMemoryFileSystem();
         Runner(fs, OrderWithId).Write();
@@ -65,7 +65,7 @@ public class RunnerTests
     }
 
     [Fact]
-    public void Stale_generated_files_of_the_same_profile_are_reported_and_deleted()
+    public void Write_StaleGeneratedFiles_ReportsAndDeletes()
     {
         var fs = new InMemoryFileSystem();
         Runner(fs, p => { OrderWithId(p); p.Model<Domain.Task>(m => m.Property(x => x.Code)); }).Write();
@@ -84,7 +84,7 @@ public class RunnerTests
     }
 
     [Fact]
-    public void Errors_prevent_writing_and_fail_the_run()
+    public void Write_ProfileErrors_FailsWithoutWriting()
     {
         var fs = new InMemoryFileSystem();
         var result = Runner(fs, p => p.Model<Order>(m => m.Property(x => x.Unmapped))).Write();
@@ -96,7 +96,7 @@ public class RunnerTests
     }
 
     [Fact]
-    public void Emitter_errors_prevent_writing()
+    public void Write_EmitterErrors_FailsWithoutWriting()
     {
         var fs = new InMemoryFileSystem();
         var result = Runner(fs, p => p.Model<Order>(m => m.Property(x => x.Number).As("Order"))).Write();
@@ -107,7 +107,7 @@ public class RunnerTests
     }
 
     [Fact]
-    public void Duplicate_output_paths_are_errors()
+    public void Run_DuplicateOutputPaths_ReportsError()
     {
         var fs = new InMemoryFileSystem();
         var emitter = new CSharpEmitter(o => o.Namespace = "Acme");
@@ -120,7 +120,7 @@ public class RunnerTests
     }
 
     [Fact]
-    public void Failing_emitter_is_reported()
+    public void Run_FailingEmitter_ReportsError()
     {
         var result = new ModelwrightRunner(Root, new InMemoryFileSystem())
             .Add(new InlineProfile(OrderWithId), job => job.Emit(new ThrowingEmitter(), "out"))
@@ -130,7 +130,7 @@ public class RunnerTests
     }
 
     [Fact]
-    public void Profiles_are_independent()
+    public void Run_MultipleProfiles_AreIndependent()
     {
         var fs = new InMemoryFileSystem();
         var result = new ModelwrightRunner(Root, fs)

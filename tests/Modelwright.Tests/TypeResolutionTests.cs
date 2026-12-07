@@ -18,7 +18,7 @@ public class TypeResolutionTests
         }).Model("Order");
 
     [Fact]
-    public void Builtin_rules_resolve_primitives_enums_models_and_collections()
+    public void Resolve_BuiltinRules_ResolvePrimitivesEnumsModelsAndCollections()
     {
         var model = BuildOrder();
 
@@ -37,7 +37,7 @@ public class TypeResolutionTests
     }
 
     [Fact]
-    public void MapType_applies_to_nullable_and_nested_occurrences()
+    public void MapType_NullableAndNestedOccurrences_AppliesMapping()
     {
         var model = BuildOrder(p => p.MapType<Guid, string>());
 
@@ -46,7 +46,7 @@ public class TypeResolutionTests
     }
 
     [Fact]
-    public void Property_type_overrides_win()
+    public void Resolve_PropertyTypeOverride_Wins()
     {
         var set = Contracts.BuildClean(p => p.Model<Order>(m =>
         {
@@ -64,7 +64,7 @@ public class TypeResolutionTests
     }
 
     [Fact]
-    public void Undeclared_complex_type_is_an_error_naming_the_type()
+    public void Resolve_UndeclaredComplexType_ReportsErrorNamingType()
     {
         var (_, bag) = Contracts.Build(p => p.Model<Order>(m => m.Properties(x => x.Unmapped, x => x.Tasks)));
 
@@ -75,7 +75,7 @@ public class TypeResolutionTests
     }
 
     [Fact]
-    public void ExternalType_passes_a_type_through()
+    public void ExternalType_AnyType_PassesThrough()
     {
         var set = Contracts.BuildClean(p =>
         {
@@ -87,7 +87,7 @@ public class TypeResolutionTests
     }
 
     [Fact]
-    public void Validators_report_duplicates_invalid_names_and_empty_models()
+    public void Validate_DuplicatesInvalidNamesAndEmptyModels_ReportsErrors()
     {
         var (_, bag) = Contracts.Build(p =>
         {
@@ -108,7 +108,7 @@ public class TypeResolutionTests
     }
 
     [Fact]
-    public void Custom_conventions_and_validators_run()
+    public void Build_CustomConventionsAndValidators_Run()
     {
         var (set, bag) = Contracts.Build(p =>
         {

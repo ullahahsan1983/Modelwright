@@ -27,7 +27,7 @@ public class CSharpEmitterTests
         Assert.Equal(expected.Replace("\r\n", "\n").TrimEnd() + "\n", actual.Replace("\r\n", "\n"));
 
     [Fact]
-    public void Default_style_with_newtonsoft_dialect()
+    public void Emit_DefaultStyleNewtonsoft_WritesExpectedCode()
     {
         var code = Emit(p =>
         {
@@ -93,7 +93,7 @@ public class CSharpEmitterTests
     }
 
     [Fact]
-    public void System_text_json_dialect()
+    public void Emit_SystemTextJsonDialect_WritesExpectedCode()
     {
         var code = Emit(p => p.Model<Order>(m =>
         {
@@ -125,7 +125,7 @@ public class CSharpEmitterTests
     }
 
     [Fact]
-    public void Legacy_style_block_namespace_tabs_crlf_clr_names_fixed_usings()
+    public void Emit_LegacyStyle_WritesBlockNamespaceTabsCrlfClrNamesFixedUsings()
     {
         var code = Emit(p =>
         {
@@ -157,7 +157,7 @@ public class CSharpEmitterTests
     }
 
     [Fact]
-    public void Nullable_reference_types_collection_styles_and_binary_style()
+    public void Emit_NullableCollectionAndBinaryStyles_WritesExpectedTypes()
     {
         var code = Emit(p => p.Model<Order>(m =>
         {
@@ -191,7 +191,7 @@ public class CSharpEmitterTests
     }
 
     [Fact]
-    public void Keywords_are_escaped_and_custom_attributes_rendered()
+    public void Emit_KeywordsAndCustomAttributes_EscapesAndRenders()
     {
         var code = Emit(p => p.Model<Order>(m =>
         {
@@ -220,7 +220,7 @@ public class CSharpEmitterTests
     }
 
     [Fact]
-    public void External_type_shadowed_by_a_model_name_is_fully_qualified()
+    public void Emit_ExternalTypeShadowedByModel_WritesFullyQualifiedName()
     {
         var code = Emit(p =>
         {
@@ -233,7 +233,7 @@ public class CSharpEmitterTests
     }
 
     [Fact]
-    public void Property_named_like_its_class_is_an_error()
+    public void Emit_PropertyNamedLikeClass_ReportsError()
     {
         var (_, bag) = EmitAll(p => p.Model<Order>(m => m.Property(x => x.Number).As("Order")), _ => { });
 
@@ -241,7 +241,7 @@ public class CSharpEmitterTests
     }
 
     [Fact]
-    public void Named_types_are_written_by_name()
+    public void Emit_NamedTypes_WritesTypeName()
     {
         var code = Emit(p =>
         {
@@ -259,7 +259,7 @@ public class CSharpEmitterTests
     }
 
     [Fact]
-    public void Namespace_is_required()
+    public void Constructor_MissingNamespace_Throws()
     {
         Assert.Throws<ArgumentException>(() => new CSharpEmitter(new CSharpEmitterOptions()));
     }

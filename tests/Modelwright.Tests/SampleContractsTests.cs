@@ -9,7 +9,7 @@ namespace Modelwright.Tests;
 public class SampleContractsTests
 {
     [Fact]
-    public void Sample_output_is_up_to_date()
+    public void Verify_SampleOutput_IsUpToDate()
     {
         var sampleDirectory = Path.Combine(FindRepositoryRoot(), "samples", "Modelwright.Samples.Basic");
 

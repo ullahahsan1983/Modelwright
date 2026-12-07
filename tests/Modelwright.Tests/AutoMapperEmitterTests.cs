@@ -29,7 +29,7 @@ public class AutoMapperEmitterTests
         Assert.Equal(expected.Replace("\r\n", "\n").TrimEnd() + "\n", actual.Replace("\r\n", "\n"));
 
     [Fact]
-    public void Generates_maps_with_hooks()
+    public void Emit_WithHooks_GeneratesPartialProfileWithHooks()
     {
         var (code, bag) = Emit(p =>
         {
@@ -87,7 +87,7 @@ public class AutoMapperEmitterTests
     }
 
     [Fact]
-    public void Without_hooks_generates_a_plain_class()
+    public void Emit_WithoutHooks_GeneratesPlainClass()
     {
         var (code, _) = Emit(
             p => p.Model<Task>(m => m.Properties(x => x.Code)),
@@ -120,7 +120,7 @@ public class AutoMapperEmitterTests
     }
 
     [Fact]
-    public void Computed_property_without_source_is_reported()
+    public void Emit_ComputedPropertyWithoutSource_ReportsWarning()
     {
         var (code, bag) = Emit(p => p.Model<Task>(m => m.Computed<string>("Status")));
 
@@ -132,7 +132,7 @@ public class AutoMapperEmitterTests
     }
 
     [Fact]
-    public void Manual_mapping_without_hooks_is_reported()
+    public void Emit_ManualMappingWithoutHooks_ReportsWarning()
     {
         var (_, bag) = Emit(p => p.Model<Task>(m => m.Property(x => x.Code).MapManually()), o => o.Hooks = false);
 
@@ -140,7 +140,7 @@ public class AutoMapperEmitterTests
     }
 
     [Fact]
-    public void Include_filters_models()
+    public void Emit_IncludeFilter_EmitsMatchingModelsOnly()
     {
         var (code, _) = Emit(
             p =>
@@ -155,7 +155,7 @@ public class AutoMapperEmitterTests
     }
 
     [Fact]
-    public void Mapping_metadata_reaches_the_contract()
+    public void Build_MappingMetadata_ReachesContract()
     {
         var set = Contracts.BuildClean(p => p.Model<Order>(m =>
         {
@@ -175,7 +175,7 @@ public class AutoMapperEmitterTests
     }
 
     [Fact]
-    public void MapFrom_rejects_non_member_expressions()
+    public void MapFrom_NonMemberExpression_ReportsConfigurationFailure()
     {
         var (_, bag) = Contracts.Build(p => p.Model<Order>(m => m.Computed<string>("X").MapFrom(x => x.Number.Trim())));
         var error = Assert.Single(bag.Items);

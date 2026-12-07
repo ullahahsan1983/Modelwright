@@ -22,3 +22,9 @@ New and changed code follows these defaults:
   (e.g. `Dictionary<TKey, TValue>`).
 - **No redundant usings.** Add only the `using` directives a file actually needs, and remove those that
   an edit leaves unused.
+
+## Tests
+
+Name test methods `Subject_Scenario_Expected` in PascalCase segments
+(e.g. `Emit_WithoutHooks_GeneratesPlainClass`, `Verify_LineEndingDifferences_AreNotChanges`), not as
+lower-case sentences joined by underscores.
