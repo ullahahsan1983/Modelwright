@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.0-preview.1] - 2026-12-07
+
+First public release.
+
 ### Added — M1 (core)
 
 - `ModelProfile`, `ProfileBuilder`, `ModelBuilder<T>`, `PropertyBuilder<T>`: fluent, expression-based
@@ -40,3 +44,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   symbol packages.
 - GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org and
   GitHub releases.
+
+[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v0.1.0-preview.1...HEAD
+[0.1.0-preview.1]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v0.1.0-preview.1
