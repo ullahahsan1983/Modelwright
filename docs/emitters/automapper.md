@@ -90,4 +90,4 @@ Type names are written fully qualified (`global::`), so the file needs only `usi
 
 Generated: source → contract maps. Not generated: reverse (contract → source) maps, which usually
 need hand-written decisions (ignored members, lookups); add them in the hooks. A Mapster emitter is
-planned (see the roadmap).
+planned (see the [roadmap](../../README.md#roadmap)).

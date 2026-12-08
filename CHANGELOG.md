@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- README: the roadmap is summarized in the README; build, packing and release instructions for
+  maintainers are no longer part of the public documentation.
+
 ## [1.0.0] - 2026-12-08
 
 First stable release. The API is unchanged since 0.1.0.
@@ -19,7 +24,7 @@ First stable release. The API is unchanged since 0.1.0.
 
 First public release.
 
-### Added — M1 (core)
+### Added — core
 
 - `ModelProfile`, `ProfileBuilder`, `ModelBuilder<T>`, `PropertyBuilder<T>`: fluent, expression-based
   configuration with opt-in exposure, aliases, documentation, required/nullable, type overrides,
@@ -37,7 +42,7 @@ First public release.
   block namespaces, partial/sealed classes, keyword or CLR type names, collection and binary styles,
   nullable reference type annotations, XML docs, custom attributes, keyword escaping.
 
-### Added — M4 (mapping, AutoMapper)
+### Added — mapping (AutoMapper)
 
 - Mapping metadata in the builder and the IR: `PropertyBuilder.MapFrom(x => x.A.B)` (member path,
   also gives computed properties a source), `NotMapped()`, `MapManually()`;

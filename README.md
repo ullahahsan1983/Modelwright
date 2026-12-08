@@ -22,8 +22,7 @@ dotnet add package Modelwright.CSharp       # C# DTO emitter
 dotnet add package Modelwright.AutoMapper   # AutoMapper profile emitter (optional)
 ```
 
-Current version: 1.0.0 (core, C# emitter and AutoMapper emitter). See [docs/plan.md](docs/plan.md) for the
-roadmap.
+Current version: 1.0.0 (core, C# emitter and AutoMapper emitter). See the [roadmap](#roadmap).
 
 ## 30-second example
 
@@ -64,7 +63,7 @@ result.ThrowIfFailed();
 | `Modelwright.CSharp` | C# DTO emitter with Newtonsoft.Json / System.Text.Json dialects. |
 | `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. |
 
-JSON schema, TypeScript and Mapster emitters are planned, see the roadmap.
+JSON schema, TypeScript and Mapster emitters are planned, see the [roadmap](#roadmap).
 
 ## Documentation
 
@@ -75,45 +74,15 @@ JSON schema, TypeScript and Mapster emitters are planned, see the roadmap.
 - [AutoMapper emitter](docs/emitters/automapper.md)
 - [CI integration](docs/ci-integration.md)
 - [Diagnostics](docs/diagnostics.md)
-- [Design and roadmap](docs/plan.md)
 - Runnable sample: [samples/Modelwright.Samples.Basic](samples/Modelwright.Samples.Basic)
 
-## Building
+## Roadmap
 
-```
-dotnet test Modelwright.sln
-```
-
-## Packing
-
-```
-dotnet pack Modelwright.sln -c Release -o artifacts/packages
-```
-
-This writes `Modelwright`, `Modelwright.CSharp` and `Modelwright.AutoMapper` packages to
-`artifacts/packages`, which can serve as a local package source. The version comes from
-`VersionPrefix` / `VersionSuffix` in `Directory.Build.props`. NuGet caches packages by version:
-raise the version for every pack a consumer should pick up.
-
-## Releasing
-
-Releases are published to nuget.org by the `Release` workflow (`.github/workflows/release.yml`) when a
-tag `v<version>` is pushed, e.g.:
-
-```
-git tag v1.1.0
-git push origin v1.1.0
-```
-
-The workflow builds and tests the tagged commit, packs all packages with the tag's version (overriding
-`VersionPrefix` / `VersionSuffix`), pushes them and their symbol packages to nuget.org, and creates a
-GitHub release with the packages attached; a version with a pre-release suffix is marked as a
-pre-release. It publishes with nuget.org Trusted Publishing, so no API key is stored: the
-`NuGet/login` action exchanges the workflow's GitHub OIDC token for a one-hour API key. It needs a
-trusted publishing policy on nuget.org (owner `ullahahsan1983`, repository `Modelwright`, workflow file
-`release.yml`, no environment) and the repository secret `NUGET_USER` with the nuget.org profile name
-(not the email address). Move the `[Unreleased]` entries in `CHANGELOG.md` under the new version before
-tagging.
+- **Compatibility:** contract snapshots and compatibility policies (strict, additive-only) enforced in
+  verify mode.
+- **More emitters:** JSON schema, TypeScript and a Markdown contract reference.
+- **Mapping:** a Mapster emitter and reverse maps.
+- **Tooling:** a `dotnet modelwright` tool for write and verify.
 
 ## License
 

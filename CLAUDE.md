@@ -3,12 +3,10 @@
 Modelwright is a standalone, product-agnostic library for modelling DTO / contract types and generating
 artifacts from them. Keep it free of any consuming product's names, namespaces, conventions and defaults.
 
-- Build and test: `dotnet test Modelwright.sln`
-- Pack locally: `dotnet pack Modelwright.sln -c Release -o artifacts/packages` (see `README.md`, "Packing").
-  Raise `VersionPrefix` / `VersionSuffix` in `Directory.Build.props` for every pack a consumer should
-  pick up: NuGet caches packages by version.
-- Release: push a tag `v<version>`; `.github/workflows/release.yml` publishes to nuget.org (see
-  `README.md`, "Releasing"). CI (`ci.yml`) builds and tests on Linux and Windows.
+- Build and test: `dotnet test Modelwright.sln`. CI (`.github/workflows/ci.yml`) builds and tests on Linux and
+  Windows; `.github/workflows/release.yml` publishes a release when a tag `v<version>` is pushed.
+- Maintainer notes (release process, plans, issues, handoffs) are kept outside this public repository;
+  do not add them here.
 
 ## C# style
 
