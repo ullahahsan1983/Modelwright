@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-08
+
+First stable release. The API is unchanged since 0.1.0.
+
+### Changed
+
+- Documentation reviewed for the public repository: installation instructions, roadmap and release
+  status updated.
+
 ## [0.1.0] - 2026-12-07
 
 First public release.
@@ -45,5 +54,6 @@ First public release.
 - GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org (Trusted
   Publishing) and GitHub releases.
 
-[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v1.0.0
 [0.1.0]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v0.1.0
