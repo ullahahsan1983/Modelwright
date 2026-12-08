@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
+### Added
+
+- All packages target .NET 10 and .NET 11 in addition to .NET 8 (`lib/net8.0`, `lib/net10.0`,
+  `lib/net11.0`). Building from source needs the .NET 11 SDK (`global.json`).
+
 ## [1.0.0] - 2026-12-08
 
 First public release.
@@ -45,5 +52,6 @@ First public release.
 - GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org (Trusted
   Publishing) and GitHub releases.
 
-[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ullahahsan1983/Modelwright/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v1.0.0
