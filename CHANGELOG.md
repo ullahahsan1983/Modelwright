@@ -33,3 +33,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `Profile` (renames and paths as `MapFrom`, `NotMapped` as `Ignore`, same-name members left to the
   naming convention) as a partial class with a `Configure{Model}` partial-method hook per map and
   `ConfigureAdditionalMaps()` for hand-written configuration; diagnostics `MWAM001`, `MWAM002`.
+
+### Added — distribution
+
+- Apache-2.0 license, package metadata (project and repository URLs, release notes), Source Link and
+  symbol packages.
+- GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org and
+  GitHub releases.

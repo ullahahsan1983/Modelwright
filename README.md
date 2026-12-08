@@ -85,3 +85,24 @@ This writes `Modelwright`, `Modelwright.CSharp` and `Modelwright.AutoMapper` pac
 `artifacts/packages`, which can serve as a local package source. The version comes from
 `VersionPrefix` / `VersionSuffix` in `Directory.Build.props`. NuGet caches packages by version:
 raise the version for every pack a consumer should pick up.
+
+## Releasing
+
+Releases are published to nuget.org by the `Release` workflow (`.github/workflows/release.yml`) when a
+tag `v<version>` is pushed, e.g.:
+
+```
+git tag v0.1.0-preview.1
+git push origin v0.1.0-preview.1
+```
+
+The workflow builds and tests the tagged commit, packs all packages with the tag's version (overriding
+`VersionPrefix` / `VersionSuffix`), pushes them and their symbol packages to nuget.org, and creates a
+GitHub release with the packages attached; a version with a pre-release suffix is marked as a
+pre-release. It needs the repository secret `NUGET_API_KEY` (a nuget.org API key with push rights for the
+`Modelwright*` packages). Move the `[Unreleased]` entries in `CHANGELOG.md` under the new version before
+tagging.
+
+## License
+
+[Apache-2.0](LICENSE)

@@ -12,11 +12,27 @@
 
     <VersionPrefix>0.1.0</VersionPrefix>
     <VersionSuffix>alpha</VersionSuffix>
-    <Authors>Modelwright contributors</Authors>
+    <Authors>Ahsan Ullah</Authors>
+    <Copyright>Copyright 2026 Ahsan Ullah</Copyright>
     <Product>Modelwright</Product>
     <Description>Fluent, code-first contract (DTO) modelling with pluggable generators.</Description>
     <PackageTags>dto;contract;code-generation;fluent;api</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/ullahahsan1983/Modelwright</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ullahahsan1983/Modelwright</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>https://github.com/ullahahsan1983/Modelwright/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <!-- Source Link (built into the .NET 8 SDK) and symbol packages for debugging into the library. -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <!-- Deterministic paths in CI builds (Source Link, reproducible packages). -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsPackable)' == 'true'">
