@@ -22,7 +22,7 @@ dotnet add package Modelwright.CSharp       # C# DTO emitter
 dotnet add package Modelwright.AutoMapper   # AutoMapper profile emitter (optional)
 ```
 
-Current version: 1.0.0 (core, C# emitter and AutoMapper emitter). See the [roadmap](#roadmap).
+Current version: 1.1.0 (core, C# emitter and AutoMapper emitter). See the [roadmap](#roadmap).
 
 ## 30-second example
 
@@ -63,6 +63,8 @@ result.ThrowIfFailed();
 | `Modelwright.CSharp` | C# DTO emitter with Newtonsoft.Json / System.Text.Json dialects. |
 | `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. |
 
+All packages target .NET 8, .NET 10 and .NET 11.
+
 JSON schema, TypeScript, and Mapster emitters are planned, see the [roadmap](#roadmap).
 
 ## Documentation
@@ -83,8 +85,7 @@ JSON schema, TypeScript, and Mapster emitters are planned, see the [roadmap](#ro
 - **More emitters:** JSON schema, TypeScript and a Markdown contract reference.
 - **Mapping:** a Mapster emitter and reverse maps.
 - **Tooling:** a `dotnet modelwright` tool for write and verify.
-- **Target Framework:** .NET 10, .NET 11
-  
+
 ## License
 
 [Apache-2.0](LICENSE)

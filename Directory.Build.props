@@ -10,7 +10,7 @@
     <Deterministic>true</Deterministic>
     <IsPackable>false</IsPackable>
 
-    <VersionPrefix>1.0.0</VersionPrefix>
+    <VersionPrefix>1.1.0</VersionPrefix>
     <Authors>Ahsan Ullah</Authors>
     <Copyright>Copyright 2026 Ahsan Ullah</Copyright>
     <Product>Modelwright</Product>
