@@ -14,7 +14,16 @@ when the generated output is out of date.
 - **Versioned profiles:** `V2 : V1` declares only the differences.
 - **Extensible:** conventions, type mappings, validators, emitters and serializer dialects are pluggable.
 
-> Status: `0.1.0-alpha`: milestone M1 and the AutoMapper part of M4. See [docs/plan.md](docs/plan.md) for the roadmap.
+## Installation
+
+```
+dotnet add package Modelwright
+dotnet add package Modelwright.CSharp       # C# DTO emitter
+dotnet add package Modelwright.AutoMapper   # AutoMapper profile emitter (optional)
+```
+
+Current version: 1.0.0 (core, C# emitter and AutoMapper emitter). See [docs/plan.md](docs/plan.md) for the
+roadmap.
 
 ## 30-second example
 
@@ -92,8 +101,8 @@ Releases are published to nuget.org by the `Release` workflow (`.github/workflow
 tag `v<version>` is pushed, e.g.:
 
 ```
-git tag v0.1.0-preview.1
-git push origin v0.1.0-preview.1
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 The workflow builds and tests the tagged commit, packs all packages with the tag's version (overriding

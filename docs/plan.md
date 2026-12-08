@@ -1,8 +1,11 @@
 # Modelwright — Design & Documentation Plan
 
-> Status: **M1 (core + C# emitter) and the AutoMapper emitter of M4 implemented**; M2, M3, the rest of M4 and M5 planned. Modelwright is a standalone, product-agnostic library for modelling
-> DTO / public contract types with a fluent metadata builder and generating artifacts (C# classes,
-> JSON schema, mapping configuration, TypeScript, docs) from a single source of truth.
+> Status: **1.0.0 released**: core (M1), C# emitter, AutoMapper emitter (part of M4) and distribution
+> (M5). Compatibility (M2), further emitters (M3) and the rest of M4 are planned.
+>
+> Modelwright is a standalone, product-agnostic library for modelling DTO / public contract types with a
+> fluent metadata builder and generating artifacts (C# classes, JSON schema, mapping configuration,
+> TypeScript, docs) from a single source of truth.
 >
 > It lives in its own repository and is distributed as NuGet packages.
 
@@ -65,7 +68,7 @@ derived from domain models. Typical home-grown approaches have recurring problem
 | `ModelBuilder<TSource>` | Fluent configuration of one contract model sourced from `TSource`. |
 | `PropertyBuilder<TSource>` | Name alias, placement hints, required/nullable, docs, obsolete, type override, annotations. |
 | IR (`ContractSet`, `ContractModel`, `ContractProperty`, `TypeRef`) | Immutable description of the contract. Everything downstream consumes only the IR. |
-| `ITypeConvention` / `ITypeResolver` | Resolve CLR types to contract types; declared models resolve by contract name (a nested `ProcessTask` becomes `Event` everywhere). |
+| `ITypeConvention` / `ITypeResolver` | Resolve CLR types to contract types; declared models resolve by contract name (a `Customer` model named `Buyer` is written as `Buyer` wherever it is used). |
 | `IModelConvention` | Ordered rules that modify model definitions before resolution. |
 | `IContractValidator` | Produces diagnostics (error/warning) with stable codes, e.g. `MW0001`. |
 | `IEmitter` | Turns the IR into files (`EmittedFile { Path, Content }`). Emitters never touch the file system. |
@@ -90,7 +93,7 @@ public sealed class OrdersV2 : ModelProfile
             m.Computed<string>("Status").Doc("Derived status");    // no source member
         });
 
-        profile.Model<Domain.ProcessTask>(m => m.Named("Event") /* ... */);
+        profile.Model<Domain.Customer>(m => m.Named("Buyer") /* ... */);
     }
 }
 ```
@@ -140,7 +143,7 @@ snapshot tests.
 | `Modelwright.Testing` (maybe) | Test helpers beyond `RunResult.ThrowIfFailed()` | `Modelwright` |
 | `Modelwright.Tool` (later) | `dotnet modelwright write|verify` global/local tool | all of the above |
 
-Target framework: `net8.0` initially; evaluate `netstandard2.0` for the core package before 1.0.
+Target framework: `net8.0`. A `netstandard2.0` build of the core package is under consideration.
 
 ### 4.1 Repository layout
 
@@ -167,8 +170,9 @@ Rules:
 | M2 — Compatibility | Contract snapshots, `Strict` / `AdditiveOnly` policies, migration guide |
 | M3 — Emitters | JSON schema, TypeScript, Markdown reference |
 | M4 — Mapping | AutoMapper emitter ✅ (generated partial profile + partial-method hooks; mapping metadata `MapFrom` / `NotMapped` / `MapManually` in the IR); Mapster emitter; reverse maps |
-| M5 — Distribution | Packaging, internal feed publishing, `Modelwright.Tool`, repository extraction |
-| 1.0 | Public API review, `PublicApiAnalyzers` baseline, docs site |
+| M5 — Distribution ✅ | NuGet packages with Source Link and symbols, tag-triggered releases to nuget.org (Trusted Publishing); `Modelwright.Tool` later |
+| 1.0 ✅ | First stable release: M1, the AutoMapper emitter of M4 and M5 |
+| Later | `PublicApiAnalyzers` baseline, API reference and docs site |
 
 ## 6. Documentation plan
 
@@ -203,6 +207,4 @@ Rules:
 
 ## 7. Open questions
 
-- Reserve the `Modelwright` NuGet ID (available at the time of naming) if publishing publicly.
-- Internal feed vs public nuget.org for first releases; licence choice if public.
 - `netstandard2.0` support for the core package.
