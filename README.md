@@ -99,8 +99,11 @@ git push origin v0.1.0-preview.1
 The workflow builds and tests the tagged commit, packs all packages with the tag's version (overriding
 `VersionPrefix` / `VersionSuffix`), pushes them and their symbol packages to nuget.org, and creates a
 GitHub release with the packages attached; a version with a pre-release suffix is marked as a
-pre-release. It needs the repository secret `NUGET_API_KEY` (a nuget.org API key with push rights for the
-`Modelwright*` packages). Move the `[Unreleased]` entries in `CHANGELOG.md` under the new version before
+pre-release. It publishes with nuget.org Trusted Publishing, so no API key is stored: the
+`NuGet/login` action exchanges the workflow's GitHub OIDC token for a one-hour API key. It needs a
+trusted publishing policy on nuget.org (owner `ullahahsan1983`, repository `Modelwright`, workflow file
+`release.yml`, no environment) and the repository secret `NUGET_USER` with the nuget.org profile name
+(not the email address). Move the `[Unreleased]` entries in `CHANGELOG.md` under the new version before
 tagging.
 
 ## License

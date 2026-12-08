@@ -42,8 +42,8 @@ First public release.
 
 - Apache-2.0 license, package metadata (project and repository URLs, release notes), Source Link and
   symbol packages.
-- GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org and
-  GitHub releases.
+- GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org (Trusted
+  Publishing) and GitHub releases.
 
 [Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v0.1.0-preview.1...HEAD
 [0.1.0-preview.1]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v0.1.0-preview.1
