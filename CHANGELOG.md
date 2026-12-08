@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [0.1.0-preview.1] - 2026-12-07
+## [0.1.0] - 2026-12-07
 
 First public release.
 
@@ -45,5 +45,5 @@ First public release.
 - GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org (Trusted
   Publishing) and GitHub releases.
 
-[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v0.1.0-preview.1...HEAD
-[0.1.0-preview.1]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v0.1.0-preview.1
+[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v0.1.0
