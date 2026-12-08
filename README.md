@@ -63,7 +63,7 @@ result.ThrowIfFailed();
 | `Modelwright.CSharp` | C# DTO emitter with Newtonsoft.Json / System.Text.Json dialects. |
 | `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. |
 
-JSON schema, TypeScript and Mapster emitters are planned, see the [roadmap](#roadmap).
+JSON schema, TypeScript, and Mapster emitters are planned, see the [roadmap](#roadmap).
 
 ## Documentation
 
@@ -83,7 +83,8 @@ JSON schema, TypeScript and Mapster emitters are planned, see the [roadmap](#roa
 - **More emitters:** JSON schema, TypeScript and a Markdown contract reference.
 - **Mapping:** a Mapster emitter and reverse maps.
 - **Tooling:** a `dotnet modelwright` tool for write and verify.
-
+- **Target Framework:** .NET 10, .NET 11
+  
 ## License
 
 [Apache-2.0](LICENSE)
