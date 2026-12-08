@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Generated DTOs are output of this sample, not part of its compilation. -->
+    <Compile Remove="Generated\**" />
+    <None Include="Generated\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modelwright\Modelwright.csproj" />
+    <ProjectReference Include="..\..\src\Modelwright.CSharp\Modelwright.CSharp.csproj" />
+  </ItemGroup>
+</Project>

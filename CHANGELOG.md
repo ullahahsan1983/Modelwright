@@ -1,0 +1,49 @@
+# Changelog
+
+All notable changes to Modelwright are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-08
+
+First public release.
+
+### Added — core
+
+- `ModelProfile`, `ProfileBuilder`, `ModelBuilder<T>`, `PropertyBuilder<T>`: fluent, expression-based
+  configuration with opt-in exposure, aliases, documentation, required/nullable, type overrides,
+  obsolete markers, computed properties, `First`/`After`/`Before` placement, `Remove`, `RemoveModel`,
+  profile inheritance, and `IncludeAll()` as a migration aid.
+- Intermediate representation: `ContractSet`, `ContractModel`, `ContractProperty`, `TypeRef` hierarchy.
+- Type resolution: primitives, nullable value types, enums, declared models (with renames),
+  `NamedTypeRef` for types known only by name (e.g. hand-written classes),
+  collections, dictionaries, `MapType`, `ExternalType`, custom `ITypeConvention`s.
+- Model conventions (`IModelConvention`) and validators (`IContractValidator`) with built-in
+  checks for duplicate names, invalid identifiers and empty models; diagnostics `MW0000`–`MW0012`.
+- `ModelwrightRunner` with write and verify modes, line-ending-insensitive comparison,
+  stale generated-file detection/deletion, and a readable `RunResult` report.
+- `Modelwright.CSharp`: C# emitter with Newtonsoft.Json and System.Text.Json dialects, file-scoped or
+  block namespaces, partial/sealed classes, keyword or CLR type names, collection and binary styles,
+  nullable reference type annotations, XML docs, custom attributes, keyword escaping.
+
+### Added — mapping (AutoMapper)
+
+- Mapping metadata in the builder and the IR: `PropertyBuilder.MapFrom(x => x.A.B)` (member path,
+  also gives computed properties a source), `NotMapped()`, `MapManually()`;
+  `ContractProperty.Mapping` (`MappingKind`) and `ContractProperty.SourcePath`.
+- `Modelwright.AutoMapper`: `AutoMapperProfileEmitter` writes a source-to-contract AutoMapper
+  `Profile` (renames and paths as `MapFrom`, `NotMapped` as `Ignore`, same-name members left to the
+  naming convention) as a partial class with a `Configure{Model}` partial-method hook per map and
+  `ConfigureAdditionalMaps()` for hand-written configuration; diagnostics `MWAM001`, `MWAM002`.
+
+### Added — distribution
+
+- Apache-2.0 license, package metadata (project and repository URLs, release notes), Source Link and
+  symbol packages.
+- GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org (Trusted
+  Publishing) and GitHub releases.
+
+[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v1.0.0

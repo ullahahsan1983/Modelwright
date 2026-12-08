@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Modelwright.AutoMapper</PackageId>
+    <RootNamespace>Modelwright.AutoMapper</RootNamespace>
+    <Description>Emits AutoMapper profile source (source type to contract model maps) for Modelwright, with partial-method hooks for hand-written configuration.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Modelwright\Modelwright.csproj" />
+  </ItemGroup>
+</Project>
