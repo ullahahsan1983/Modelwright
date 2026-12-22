@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `AcceptBreakingChange(subject, reason)` accepts an intended change. Diagnostics `MW0020`–`MW0025`.
 - `ContractSnapshot`, `ContractSnapshotJson` and `CompatibilityChecker` for use outside the runner.
 - Documentation: `docs/compatibility.md`; the sample keeps snapshots (V1 `AdditiveOnly`, V2 `Strict`).
+- Documentation: `docs/migration-from-attributes.md`, moving a contract from attribute-based generators to
+  profiles without changing the wire contract.
 
 ## [1.1.0] - 2026-12-08
 
