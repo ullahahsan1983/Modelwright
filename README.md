@@ -88,6 +88,7 @@ All packages target .NET 8, .NET 10 and .NET 11.
 - [Compatibility](docs/compatibility.md)
 - [Migrating from attribute-based generators](docs/migration-from-attributes.md)
 - [CI integration](docs/ci-integration.md)
+- [Extensibility](docs/extensibility.md)
 - [Diagnostics](docs/diagnostics.md)
 - Runnable sample: [samples/Modelwright.Samples.Basic](samples/Modelwright.Samples.Basic)
 
