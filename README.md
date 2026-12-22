@@ -20,9 +20,14 @@ when the generated output is out of date.
 dotnet add package Modelwright
 dotnet add package Modelwright.CSharp       # C# DTO emitter
 dotnet add package Modelwright.AutoMapper   # AutoMapper profile emitter (optional)
+dotnet add package Modelwright.Mapster      # Mapster configuration emitter (optional)
+dotnet add package Modelwright.JsonSchema   # JSON Schema emitter (optional)
+dotnet add package Modelwright.TypeScript   # TypeScript emitter (optional)
+dotnet add package Modelwright.Markdown     # Markdown contract reference (optional)
 ```
 
-Current version: 1.1.0 (core, C# emitter and AutoMapper emitter). See the [roadmap](#roadmap).
+Current version: 1.2.0 (core with contract snapshots and compatibility policies; C#, AutoMapper, Mapster,
+JSON Schema, TypeScript and Markdown emitters). See the [roadmap](#roadmap).
 
 ## 30-second example
 
@@ -61,7 +66,7 @@ result.ThrowIfFailed();
 |---|---|
 | `Modelwright` | Profiles, builder, IR, conventions, validators, runner, contract snapshots and compatibility policies. No dependencies. |
 | `Modelwright.CSharp` | C# DTO emitter with Newtonsoft.Json / System.Text.Json dialects. |
-| `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. Optional reverse maps. |
+| `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. Optional reverse maps. |
 | `Modelwright.JsonSchema` | JSON Schema (draft 2020-12) emitter, bundled or one file per model. |
 | `Modelwright.TypeScript` | TypeScript interfaces / type aliases and enums. |
 | `Modelwright.Markdown` | Markdown contract reference for API consumers. |
