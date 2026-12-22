@@ -21,5 +21,6 @@
     <ProjectReference Include="..\..\src\Modelwright.TypeScript\Modelwright.TypeScript.csproj" />
     <ProjectReference Include="..\..\src\Modelwright.Markdown\Modelwright.Markdown.csproj" />
     <ProjectReference Include="..\..\src\Modelwright.Mapster\Modelwright.Mapster.csproj" />
+    <ProjectReference Include="..\..\src\Modelwright.Tool\Modelwright.Tool.csproj" />
   </ItemGroup>
 </Project>

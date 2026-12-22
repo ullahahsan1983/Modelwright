@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- `Modelwright.Tool`: the `dotnet modelwright write|verify` tool. It builds the project with the profiles, loads it
+  with its own dependencies, and runs every `IModelwrightSetup` (new in the core package) it finds; exit codes
+  0 (succeeded), 1 (errors or out-of-date files) and 2 (the tool could not run). Documentation: `docs/tool.md`.
+- The sample has a `SampleSetup` for the tool.
 - Documentation: `docs/extensibility.md`, writing model and type conventions, validators, annotations, emitters
   and serializer dialects.
 

@@ -35,6 +35,9 @@ jobs:
       - name: Test
         run: dotnet test Modelwright.sln -c Release --no-build
 
+      - name: Verify the sample with the dotnet tool
+        run: dotnet run --project src/Modelwright.Tool -c Release --no-build -f net8.0 -- verify --project samples/Modelwright.Samples.Basic --configuration Release --root samples/Modelwright.Samples.Basic
+
       - name: Pack
         run: dotnet pack Modelwright.sln -c Release --no-build -o artifacts/packages
 
