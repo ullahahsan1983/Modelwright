@@ -5,7 +5,8 @@ This walks through the runnable sample in `samples/Modelwright.Samples.Basic`.
 ## 1. Reference the packages
 
 The project that holds your profiles references `Modelwright`, the emitter packages you need
-(`Modelwright.CSharp`), and the assembly containing your source (domain) types. Your runtime
+(for example `Modelwright.CSharp` or `Modelwright.TypeScript`; see [Packages](../README.md#packages)),
+and the assembly containing your source (domain) types. Your runtime
 projects do **not** reference Modelwright; they only compile the generated files.
 
 ## 2. Write a profile
