@@ -59,7 +59,7 @@ result.ThrowIfFailed();
 
 | Package | Purpose |
 |---|---|
-| `Modelwright` | Profiles, builder, IR, conventions, validators, runner. No dependencies. |
+| `Modelwright` | Profiles, builder, IR, conventions, validators, runner, contract snapshots and compatibility policies. No dependencies. |
 | `Modelwright.CSharp` | C# DTO emitter with Newtonsoft.Json / System.Text.Json dialects. |
 | `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. |
 
@@ -74,14 +74,14 @@ JSON schema, TypeScript, and Mapster emitters are planned, see the [roadmap](#ro
 - [Ordering and naming](docs/ordering-and-naming.md)
 - [C# emitter](docs/emitters/csharp.md)
 - [AutoMapper emitter](docs/emitters/automapper.md)
+- [Compatibility](docs/compatibility.md)
 - [CI integration](docs/ci-integration.md)
 - [Diagnostics](docs/diagnostics.md)
 - Runnable sample: [samples/Modelwright.Samples.Basic](samples/Modelwright.Samples.Basic)
 
 ## Roadmap
 
-- **Compatibility:** contract snapshots and compatibility policies (strict, additive-only) enforced in
-  verify mode.
+- **Adoption:** a guide for moving from attribute-based generators to profiles.
 - **More emitters:** JSON schema, TypeScript and a Markdown contract reference.
 - **Mapping:** a Mapster emitter and reverse maps.
 - **Tooling:** a `dotnet modelwright` tool for write and verify.

@@ -46,6 +46,8 @@ from each other; the derived `Configure` calls `base.Configure(profile)` and the
 | `ExternalType<T>()` | Use a type as-is |
 | `ExcludeFromIncludeAll(predicate)` | Member filter for `IncludeAll()` |
 | `AddConvention`, `AddTypeConvention`, `AddValidator` | Extensibility |
+| `Policy(CompatibilityPolicy)` | Changes allowed against the committed snapshot, see [compatibility](compatibility.md) |
+| `AcceptBreakingChange(subject, reason)` | Accept a change the policy rejects |
 
 ## Intermediate representation (IR)
 

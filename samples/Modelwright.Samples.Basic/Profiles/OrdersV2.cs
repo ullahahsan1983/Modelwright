@@ -1,3 +1,4 @@
+using Modelwright.Compatibility;
 using Modelwright.Samples.Basic.Domain;
 
 namespace Modelwright.Samples.Basic.Profiles;
@@ -8,6 +9,7 @@ public class OrdersV2 : OrdersV1
     protected override void Configure(ProfileBuilder profile)
     {
         base.Configure(profile);
+        profile.Policy(CompatibilityPolicy.Strict);   // every change needs AcceptBreakingChange(...)
 
         profile.Model<Order>(m =>
         {

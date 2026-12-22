@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Modelwright.Compatibility;
 using Modelwright.Conventions;
 using Modelwright.Metadata;
 using Modelwright.Validation;
@@ -33,6 +34,12 @@ public sealed class ProfileDefinition
 
     /// <summary>Member filters for <c>IncludeAll()</c>: a member is skipped when any filter returns true.</summary>
     public List<Func<Type, PropertyInfo, bool>> IncludeAllExclusions { get; } = [];
+
+    /// <summary>Changes allowed against the committed contract snapshot.</summary>
+    public CompatibilityPolicy Policy { get; set; } = CompatibilityPolicy.Unrestricted;
+
+    /// <summary>Changes accepted although the policy rejects them.</summary>
+    public List<BreakingChangeAcceptance> AcceptedBreakingChanges { get; } = [];
 
     /// <summary>Finds the model configured for <paramref name="sourceType"/>.</summary>
     public ModelDefinition? FindModel(Type sourceType) => Models.FirstOrDefault(m => m.SourceType == sourceType);

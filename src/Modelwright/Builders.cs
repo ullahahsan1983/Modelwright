@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Reflection;
+using Modelwright.Compatibility;
 using Modelwright.Conventions;
 using Modelwright.Definitions;
 using Modelwright.Metadata;
@@ -102,6 +103,29 @@ public sealed class ProfileBuilder
     public ProfileBuilder AddValidator(IContractValidator validator)
     {
         Definition.Validators.Add(validator);
+        return this;
+    }
+
+    /// <summary>
+    /// Sets which changes are allowed against the committed contract snapshot (see <c>JobBuilder.Snapshot</c>).
+    /// The default is <see cref="CompatibilityPolicy.Unrestricted"/>.
+    /// </summary>
+    public ProfileBuilder Policy(CompatibilityPolicy policy)
+    {
+        Definition.Policy = policy;
+        return this;
+    }
+
+    /// <summary>
+    /// Accepts the changes to <paramref name="subject"/> that the policy would reject: <c>Model</c> (the model
+    /// and all its properties), <c>Model.Property</c>, <c>Enum</c> or <c>Enum.Member</c>, by contract name.
+    /// Remove the acceptance once the snapshot with the change is committed.
+    /// </summary>
+    public ProfileBuilder AcceptBreakingChange(string subject, string reason)
+    {
+        if (string.IsNullOrWhiteSpace(subject)) throw new ArgumentException("A subject is required.", nameof(subject));
+        if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("A reason is required.", nameof(reason));
+        Definition.AcceptedBreakingChanges.Add(new BreakingChangeAcceptance(subject, reason));
         return this;
     }
 }
