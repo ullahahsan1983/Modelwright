@@ -150,3 +150,32 @@ public class RunnerTests
         public IEnumerable<EmittedFile> Emit(EmitContext context) => throw new InvalidOperationException("boom");
     }
 }
+
+public class EmitterMarkerTests
+{
+    public static TheoryData<string> Emitters => ["jsonschema", "typescript", "markdown"];
+
+    private static Emit.IEmitter Create(string name) => name switch
+    {
+        "jsonschema" => new JsonSchema.JsonSchemaEmitter(o => o.Layout = JsonSchema.SchemaLayout.FilePerModel),
+        "typescript" => new TypeScript.TypeScriptEmitter(o => o.Layout = TypeScript.TypeScriptLayout.FilePerType),
+        _ => new Markdown.MarkdownEmitter(o => o.FileName = "Reference.md"),
+    };
+
+    [Theory]
+    [MemberData(nameof(Emitters))]
+    public void Write_RemovedModel_DeletesItsFileOrUpdatesTheBundle(string emitter)
+    {
+        var fs = new IO.InMemoryFileSystem();
+        ModelwrightRunner Runner(Action<ProfileBuilder> configure) =>
+            new ModelwrightRunner(Path.Combine(Path.GetTempPath(), "mw-marker"), fs)
+                .Add(new InlineProfile(configure, "P"), job => job.Emit(Create(emitter), "out"));
+
+        Runner(p => { p.Model<Domain.Order>(m => m.Property(x => x.Id)); p.Model<Domain.Task>(m => m.Property(x => x.Code)); }).Write().ThrowIfFailed();
+        var result = Runner(p => p.Model<Domain.Order>(m => m.Property(x => x.Id))).Write();
+
+        Assert.True(result.Succeeded, result.ToString());
+        Assert.Contains(result.Files, f => f.Status is FileStatus.Deleted or FileStatus.Updated);
+        Assert.DoesNotContain(fs.Files, f => f.Key.EndsWith("Task.schema.json") || f.Key.EndsWith("Task.ts"));
+    }
+}

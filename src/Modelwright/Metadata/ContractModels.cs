@@ -33,7 +33,16 @@ public sealed class ContractSet
         AcceptedBreakingChanges = acceptedBreakingChanges;
         _byName = new Dictionary<string, ContractModel>(StringComparer.Ordinal);
         foreach (var model in models) _byName.TryAdd(model.Name, model);
+        _enums = new Lazy<IReadOnlyList<ContractEnum>>(() => ContractEnum.Collect(models));
     }
+
+    private readonly Lazy<IReadOnlyList<ContractEnum>> _enums;
+
+    /// <summary>Enums used by the models (also inside collections and dictionaries), ordered by name.</summary>
+    public IReadOnlyList<ContractEnum> Enums => _enums.Value;
+
+    /// <summary>Finds the enum entry of <paramref name="enumType"/>.</summary>
+    public ContractEnum? FindEnum(Type enumType) => Enums.FirstOrDefault(e => e.ClrType == enumType);
 
     /// <summary>Name of the profile this set was built from.</summary>
     public string ProfileName { get; }

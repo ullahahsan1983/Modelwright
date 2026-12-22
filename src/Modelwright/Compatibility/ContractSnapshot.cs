@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Modelwright.Metadata;
 
 namespace Modelwright.Compatibility;
@@ -27,7 +26,7 @@ public sealed record ContractSnapshot(
     /// <summary>Takes the snapshot of a resolved contract set.</summary>
     public static ContractSnapshot From(ContractSet contracts)
     {
-        var enumNames = EnumNames(contracts);
+        var enumNames = contracts.Enums.ToDictionary(e => e.ClrType, e => e.Name);
         var models = contracts.Models
             .Select(m => new SnapshotModel(m.Name, m.Properties
                 .Select(p => new SnapshotProperty(
@@ -35,9 +34,8 @@ public sealed record ContractSnapshot(
                     p.Type.IsNullable, p.IsRequired, p.IsObsolete))
                 .ToList()))
             .ToList();
-        var enums = enumNames
-            .Select(e => new SnapshotEnum(e.Value, EnumMembers(e.Key)))
-            .OrderBy(e => e.Name, StringComparer.Ordinal)
+        var enums = contracts.Enums
+            .Select(e => new SnapshotEnum(e.Name, e.Members.Select(m => new SnapshotEnumMember(m.Name, m.Value)).ToList()))
             .ToList();
         return new ContractSnapshot(contracts.ProfileName, contracts.Policy, models, enums);
     }
@@ -47,50 +45,6 @@ public sealed record ContractSnapshot(
 
     /// <summary>Finds an enum by name.</summary>
     public SnapshotEnum? FindEnum(string name) => Enums.FirstOrDefault(e => e.Name == name);
-
-    // Enums are named by their simple name; enums that share one are named by their full name.
-    private static Dictionary<Type, string> EnumNames(ContractSet contracts)
-    {
-        var types = new List<Type>();
-        foreach (var property in contracts.Models.SelectMany(m => m.Properties))
-            CollectEnums(property.Type, types);
-
-        var names = new Dictionary<Type, string>();
-        foreach (var group in types.GroupBy(t => t.Name))
-            foreach (var type in group)
-                names[type] = group.Count() == 1 ? type.Name : (type.FullName ?? type.Name).Replace('+', '.');
-        return names;
-    }
-
-    private static void CollectEnums(TypeRef type, List<Type> types)
-    {
-        switch (type)
-        {
-            case EnumTypeRef e when !types.Contains(e.ClrType):
-                types.Add(e.ClrType);
-                break;
-            case CollectionTypeRef c:
-                CollectEnums(c.Element, types);
-                break;
-            case DictionaryTypeRef d:
-                CollectEnums(d.Key, types);
-                CollectEnums(d.Value, types);
-                break;
-        }
-    }
-
-    private static List<SnapshotEnumMember> EnumMembers(Type enumType)
-    {
-        var unsigned = Enum.GetUnderlyingType(enumType) == typeof(ulong);
-        return enumType.GetFields(BindingFlags.Public | BindingFlags.Static)
-            .Select(f => new SnapshotEnumMember(f.Name, ToInt64(f.GetRawConstantValue()!, unsigned)))
-            .OrderBy(m => m.Value)
-            .ThenBy(m => m.Name, StringComparer.Ordinal)
-            .ToList();
-    }
-
-    private static long ToInt64(object value, bool unsigned) =>
-        unsigned ? unchecked((long)Convert.ToUInt64(value)) : Convert.ToInt64(value);
 }
 
 /// <summary>A model in a <see cref="ContractSnapshot"/>.</summary>
