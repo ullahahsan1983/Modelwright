@@ -17,5 +17,8 @@
     <ProjectReference Include="..\..\src\Modelwright.CSharp\Modelwright.CSharp.csproj" />
     <ProjectReference Include="..\..\samples\Modelwright.Samples.Basic\Modelwright.Samples.Basic.csproj" />
     <ProjectReference Include="..\..\src\Modelwright.AutoMapper\Modelwright.AutoMapper.csproj" />
+    <ProjectReference Include="..\..\src\Modelwright.JsonSchema\Modelwright.JsonSchema.csproj" />
+    <ProjectReference Include="..\..\src\Modelwright.TypeScript\Modelwright.TypeScript.csproj" />
+    <ProjectReference Include="..\..\src\Modelwright.Markdown\Modelwright.Markdown.csproj" />
   </ItemGroup>
 </Project>

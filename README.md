@@ -61,11 +61,14 @@ result.ThrowIfFailed();
 |---|---|
 | `Modelwright` | Profiles, builder, IR, conventions, validators, runner, contract snapshots and compatibility policies. No dependencies. |
 | `Modelwright.CSharp` | C# DTO emitter with Newtonsoft.Json / System.Text.Json dialects. |
-| `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. |
+| `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. |
+| `Modelwright.JsonSchema` | JSON Schema (draft 2020-12) emitter, bundled or one file per model. |
+| `Modelwright.TypeScript` | TypeScript interfaces / type aliases and enums. |
+| `Modelwright.Markdown` | Markdown contract reference for API consumers. |
 
 All packages target .NET 8, .NET 10 and .NET 11.
 
-JSON schema, TypeScript, and Mapster emitters are planned, see the [roadmap](#roadmap).
+A Mapster emitter is planned, see the [roadmap](#roadmap).
 
 ## Documentation
 
@@ -74,6 +77,9 @@ JSON schema, TypeScript, and Mapster emitters are planned, see the [roadmap](#ro
 - [Ordering and naming](docs/ordering-and-naming.md)
 - [C# emitter](docs/emitters/csharp.md)
 - [AutoMapper emitter](docs/emitters/automapper.md)
+- [JSON Schema emitter](docs/emitters/jsonschema.md)
+- [TypeScript emitter](docs/emitters/typescript.md)
+- [Markdown emitter](docs/emitters/markdown.md)
 - [Compatibility](docs/compatibility.md)
 - [Migrating from attribute-based generators](docs/migration-from-attributes.md)
 - [CI integration](docs/ci-integration.md)
@@ -82,7 +88,6 @@ JSON schema, TypeScript, and Mapster emitters are planned, see the [roadmap](#ro
 
 ## Roadmap
 
-- **More emitters:** JSON schema, TypeScript and a Markdown contract reference.
 - **Mapping:** a Mapster emitter and reverse maps.
 - **Tooling:** a `dotnet modelwright` tool for write and verify.
 

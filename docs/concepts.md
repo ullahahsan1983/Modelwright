@@ -59,7 +59,10 @@ from each other; the derived `Configure` calls `base.Configure(profile)` and the
 | `ModelTypeRef` | Another model of the set, by contract name |
 | `EnumTypeRef` | Enum used as-is |
 | `ExternalTypeRef` | Other CLR type used as-is |
-| `NamedTypeRef` | A type known only by name (e.g. a hand-written class next to the generated ones); `TypeRef.Named("X")` |
+| `NamedTypeRef` | A type known only by name (e.g. a hand-written class next to the generated ones); `TypeRef.Named("X")` |
+
+`ContractSet.Enums` lists the enums the models use (also inside collections and dictionaries) with their
+members and values, named by simple name (full name when two share one).
 | `CollectionTypeRef` / `DictionaryTypeRef` | Containers |
 
 `IsNullable` is set for `Nullable<T>` members and by `.Nullable()`. Each `ContractProperty` also carries its

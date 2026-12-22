@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Modelwright.TypeScript</PackageId>
+    <RootNamespace>Modelwright.TypeScript</RootNamespace>
+    <Description>TypeScript emitter for Modelwright: interfaces and enums for contract models.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Modelwright\Modelwright.csproj" />
+  </ItemGroup>
+</Project>

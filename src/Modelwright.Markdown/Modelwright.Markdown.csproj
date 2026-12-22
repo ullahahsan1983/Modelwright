@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Modelwright.Markdown</PackageId>
+    <RootNamespace>Modelwright.Markdown</RootNamespace>
+    <Description>Markdown contract reference emitter for Modelwright.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Modelwright\Modelwright.csproj" />
+  </ItemGroup>
+</Project>

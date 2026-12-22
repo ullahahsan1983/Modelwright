@@ -2,7 +2,8 @@
 
 Diagnostics have a stable code, a severity and a location (`[Profile] Model.Property`). Any error
 stops generation for its profile and fails the run. Codes are constants on `DiagnosticCodes`
-(core), `CSharpDiagnosticCodes` (C# emitter) and `AutoMapperDiagnosticCodes` (AutoMapper emitter).
+(core), `CSharpDiagnosticCodes`, `AutoMapperDiagnosticCodes`, `JsonSchemaDiagnosticCodes` and
+`TypeScriptDiagnosticCodes` (emitters).
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
@@ -22,6 +23,9 @@ stops generation for its profile and fails the run. Codes are constants on `Diag
 | `MW0023` | Warning | An `AcceptBreakingChange` matches no rejected change | Remove it once the snapshot with the change is committed |
 | `MW0024` | Error | The committed contract snapshot cannot be read | Restore it from version control |
 | `MW0025` | Warning | A policy or acceptance is set but the job keeps no snapshot | Add `job.Snapshot(directory)` |
-| `MWCS001` | Error | C#: property named like its class | Rename the property or the model |
+| `MWCS001` | Error | C#: property named like its class | Rename the property or the model |
+| `MWJS001` | Warning | JSON Schema: external or named type without a schema (any value accepted) | Set `TypeSchema` |
+| `MWJS002` | Error | JSON Schema: `RootModel` is not a model of the profile | Fix the name |
+| `MWTS001` | Warning | TypeScript: external or named type without a TypeScript type (`unknown`) | Set `TypeName` |
 | `MWAM001` | Warning | AutoMapper: computed property has no mapping source | Add `MapFrom(...)`, `NotMapped()` or `MapManually()` |
 | `MWAM002` | Warning | AutoMapper: `MapManually()` property but hooks are disabled | Enable `Hooks` or map the property another way |
