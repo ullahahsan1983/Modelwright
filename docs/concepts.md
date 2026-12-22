@@ -82,12 +82,15 @@ dictionaries → arrays/enumerables → otherwise unresolved (`MW0002`).
 - `IModelConvention` runs on definitions before resolution (for example a naming rule).
 - `IContractValidator` runs on the IR. Built-ins check duplicate model/property names, identifiers
   and empty models. Any error stops generation for that profile.
+- See [Extensibility](extensibility.md) for examples of both, and of type conventions and annotations.
 
 ## Emitters
 
 `IEmitter.Emit(EmitContext)` returns `EmittedFile`s (relative path and content) and never touches the
 file system. `EmitContext.GeneratedMarker` must appear in each file so the runner can recognise its
-own stale files. Available emitters: [C#](emitters/csharp.md) and [AutoMapper](emitters/automapper.md).
+own stale files. Available emitters: [C#](emitters/csharp.md), [AutoMapper](emitters/automapper.md),
+[Mapster](emitters/mapster.md), [JSON Schema](emitters/jsonschema.md), [TypeScript](emitters/typescript.md) and
+[Markdown](emitters/markdown.md); [Extensibility](extensibility.md) shows how to write your own.
 
 ## Runner
 
