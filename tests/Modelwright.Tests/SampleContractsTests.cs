@@ -16,7 +16,7 @@ public class SampleContractsTests
         SampleContracts.CreateRunner(sampleDirectory).Verify().ThrowIfFailed();
     }
 
-    private static string FindRepositoryRoot()
+    internal static string FindRepositoryRoot()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
             if (dir.GetFiles("Modelwright.sln").Length > 0) return dir.FullName;

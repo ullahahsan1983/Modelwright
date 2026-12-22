@@ -24,6 +24,7 @@ dotnet add package Modelwright.Mapster      # Mapster configuration emitter (opt
 dotnet add package Modelwright.JsonSchema   # JSON Schema emitter (optional)
 dotnet add package Modelwright.TypeScript   # TypeScript emitter (optional)
 dotnet add package Modelwright.Markdown     # Markdown contract reference (optional)
+dotnet tool install Modelwright.Tool        # dotnet modelwright write|verify (optional; needs a tool manifest)
 ```
 
 Current version: 1.2.0 (core with contract snapshots and compatibility policies; C#, AutoMapper, Mapster,
@@ -71,6 +72,7 @@ result.ThrowIfFailed();
 | `Modelwright.TypeScript` | TypeScript interfaces / type aliases and enums. |
 | `Modelwright.Markdown` | Markdown contract reference for API consumers. |
 | `Modelwright.Mapster` | Mapster `IRegister` emitter with partial-method hooks; optional reverse maps. |
+| `Modelwright.Tool` | `dotnet modelwright write\|verify`: builds the project, finds its `IModelwrightSetup` and runs it. |
 
 All packages target .NET 8, .NET 10 and .NET 11.
 
@@ -87,6 +89,7 @@ All packages target .NET 8, .NET 10 and .NET 11.
 - [Markdown emitter](docs/emitters/markdown.md)
 - [Compatibility](docs/compatibility.md)
 - [Migrating from attribute-based generators](docs/migration-from-attributes.md)
+- [The dotnet modelwright tool](docs/tool.md)
 - [CI integration](docs/ci-integration.md)
 - [Extensibility](docs/extensibility.md)
 - [Diagnostics](docs/diagnostics.md)
@@ -94,7 +97,7 @@ All packages target .NET 8, .NET 10 and .NET 11.
 
 ## Roadmap
 
-- **Tooling:** a `dotnet modelwright` tool for write and verify.
+- **Later:** a public API baseline, an API reference and a documentation site.
 
 ## License
 

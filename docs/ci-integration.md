@@ -32,6 +32,16 @@ Modelwright verify: FAILED
 
 Make sure the test category is included in the pull-request pipeline.
 
+## With the dotnet tool
+
+The [`dotnet modelwright` tool](tool.md) builds the project with the profiles, finds its
+`IModelwrightSetup` and runs verify mode, with no entry point of your own:
+
+```yaml
+- run: dotnet tool restore
+- run: dotnet modelwright verify --project src/Acme.Contracts --configuration Release
+```
+
 ## As a console step
 
 A small console entry point returning a non-zero exit code works equally well:

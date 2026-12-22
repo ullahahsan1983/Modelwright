@@ -98,3 +98,4 @@ own stale files. Available emitters: [C#](emitters/csharp.md), [AutoMapper](emit
 verify. Comparison ignores line-ending differences. Files in an output directory that carry the
 profile's marker but are no longer produced are *stale*: reported in verify mode, deleted in write
 mode. Hand-written files (no marker) are never touched.
+The [`dotnet modelwright` tool](tool.md) runs the runner that an `IModelwrightSetup` in your project creates.
