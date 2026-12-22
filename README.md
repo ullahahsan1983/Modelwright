@@ -61,14 +61,13 @@ result.ThrowIfFailed();
 |---|---|
 | `Modelwright` | Profiles, builder, IR, conventions, validators, runner, contract snapshots and compatibility policies. No dependencies. |
 | `Modelwright.CSharp` | C# DTO emitter with Newtonsoft.Json / System.Text.Json dialects. |
-| `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. |
+| `Modelwright.AutoMapper` | AutoMapper profile emitter (source to contract maps) with partial-method hooks for hand-written configuration. Optional reverse maps. |
 | `Modelwright.JsonSchema` | JSON Schema (draft 2020-12) emitter, bundled or one file per model. |
 | `Modelwright.TypeScript` | TypeScript interfaces / type aliases and enums. |
 | `Modelwright.Markdown` | Markdown contract reference for API consumers. |
+| `Modelwright.Mapster` | Mapster `IRegister` emitter with partial-method hooks; optional reverse maps. |
 
 All packages target .NET 8, .NET 10 and .NET 11.
-
-A Mapster emitter is planned, see the [roadmap](#roadmap).
 
 ## Documentation
 
@@ -77,6 +76,7 @@ A Mapster emitter is planned, see the [roadmap](#roadmap).
 - [Ordering and naming](docs/ordering-and-naming.md)
 - [C# emitter](docs/emitters/csharp.md)
 - [AutoMapper emitter](docs/emitters/automapper.md)
+- [Mapster emitter](docs/emitters/mapster.md)
 - [JSON Schema emitter](docs/emitters/jsonschema.md)
 - [TypeScript emitter](docs/emitters/typescript.md)
 - [Markdown emitter](docs/emitters/markdown.md)
@@ -88,7 +88,6 @@ A Mapster emitter is planned, see the [roadmap](#roadmap).
 
 ## Roadmap
 
-- **Mapping:** a Mapster emitter and reverse maps.
 - **Tooling:** a `dotnet modelwright` tool for write and verify.
 
 ## License

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Modelwright.Mapster</PackageId>
+    <RootNamespace>Modelwright.Mapster</RootNamespace>
+    <Description>Mapster configuration emitter for Modelwright (generated IRegister with partial-method hooks; no Mapster dependency).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Modelwright\Modelwright.csproj" />
+  </ItemGroup>
+</Project>

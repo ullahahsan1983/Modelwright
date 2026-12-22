@@ -42,4 +42,11 @@ public sealed class AutoMapperEmitterOptions
 
     /// <summary>Models to generate maps for. Default all.</summary>
     public Func<ContractModel, bool> Include { get; set; } = _ => true;
+
+    /// <summary>
+    /// Models that also get a reverse (contract → source) map, with a <c>Configure{Model}Reverse</c> hook. Default none.
+    /// Properties that cannot be written back (computed, mapped from a path, ignored, read-only source member) are
+    /// skipped; <c>MapManually()</c> properties are left to the hook.
+    /// </summary>
+    public Func<ContractModel, bool> ReverseMaps { get; set; } = _ => false;
 }

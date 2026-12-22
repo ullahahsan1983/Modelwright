@@ -41,3 +41,12 @@ public class Hiding : BaseEntity
     public new string Created { get; set; } = "";
     public string Extra { get; set; } = "";
 }
+
+public class Ledger
+{
+    public int Id { get; set; }
+    public string Owner { get; set; } = "";
+    public decimal Balance { get; set; }
+    public string Display => Owner + " " + Balance;
+    public Unmapped Details { get; set; } = new();
+}

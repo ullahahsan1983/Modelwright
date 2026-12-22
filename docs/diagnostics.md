@@ -2,8 +2,8 @@
 
 Diagnostics have a stable code, a severity and a location (`[Profile] Model.Property`). Any error
 stops generation for its profile and fails the run. Codes are constants on `DiagnosticCodes`
-(core), `CSharpDiagnosticCodes`, `AutoMapperDiagnosticCodes`, `JsonSchemaDiagnosticCodes` and
-`TypeScriptDiagnosticCodes` (emitters).
+(core), `CSharpDiagnosticCodes`, `AutoMapperDiagnosticCodes`, `JsonSchemaDiagnosticCodes`,
+`TypeScriptDiagnosticCodes` and `MapsterDiagnosticCodes` (emitters).
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
@@ -28,4 +28,6 @@ stops generation for its profile and fails the run. Codes are constants on `Diag
 | `MWJS002` | Error | JSON Schema: `RootModel` is not a model of the profile | Fix the name |
 | `MWTS001` | Warning | TypeScript: external or named type without a TypeScript type (`unknown`) | Set `TypeName` |
 | `MWAM001` | Warning | AutoMapper: computed property has no mapping source | Add `MapFrom(...)`, `NotMapped()` or `MapManually()` |
-| `MWAM002` | Warning | AutoMapper: `MapManually()` property but hooks are disabled | Enable `Hooks` or map the property another way |
+| `MWAM002` | Warning | AutoMapper: `MapManually()` property but hooks are disabled | Enable `Hooks` or map the property another way |
+| `MWMS001` | Warning | Mapster: computed property has no mapping source | Add `MapFrom(...)`, `NotMapped()` or `MapManually()` |
+| `MWMS002` | Warning | Mapster: `MapManually()` property but hooks are disabled | Enable `Hooks` or map the property another way |
