@@ -6,7 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-### Added
+## [1.2.0] - 2026-12-21
+
+### Added — compatibility
 
 - Contract snapshots: `JobBuilder.Snapshot(directory)` keeps `<Profile>.contract.json` (models, property
   order, types, nullability, required and obsolete flags, enum members) next to the generated files.
@@ -17,6 +19,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Documentation: `docs/compatibility.md`; the sample keeps snapshots (V1 `AdditiveOnly`, V2 `Strict`).
 - Documentation: `docs/migration-from-attributes.md`, moving a contract from attribute-based generators to
   profiles without changing the wire contract.
+
+### Added — emitters
+
 - `Modelwright.JsonSchema`: JSON Schema (draft 2020-12) emitter, bundled (`$defs`) or one file per model,
   with property naming, integer or string enums, closed models and custom schemas for external types.
 - `Modelwright.TypeScript`: TypeScript emitter (interfaces or type aliases; numeric enums, string enums or
@@ -24,6 +29,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `Modelwright.Markdown`: Markdown contract reference (one table per model and enum, linked).
 - `ContractSet.Enums`: the enums used by a contract set, with members and values.
 - The sample emits JSON Schema, TypeScript and Markdown for V2.
+
+### Added — mapping
+
 - `Modelwright.Mapster`: Mapster `IRegister` emitter (`Map`, `Ignore`, partial-method hooks), the counterpart
   of the AutoMapper emitter.
 - Reverse maps: `ReverseMaps` on the AutoMapper and Mapster emitters generates contract → source maps with a
@@ -77,6 +85,7 @@ First public release.
 - GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org (Trusted
   Publishing) and GitHub releases.
 
-[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/ullahahsan1983/Modelwright/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ullahahsan1983/Modelwright/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v1.0.0
