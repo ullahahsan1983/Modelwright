@@ -75,13 +75,13 @@ JSON schema, TypeScript, and Mapster emitters are planned, see the [roadmap](#ro
 - [C# emitter](docs/emitters/csharp.md)
 - [AutoMapper emitter](docs/emitters/automapper.md)
 - [Compatibility](docs/compatibility.md)
+- [Migrating from attribute-based generators](docs/migration-from-attributes.md)
 - [CI integration](docs/ci-integration.md)
 - [Diagnostics](docs/diagnostics.md)
 - Runnable sample: [samples/Modelwright.Samples.Basic](samples/Modelwright.Samples.Basic)
 
 ## Roadmap
 
-- **Adoption:** a guide for moving from attribute-based generators to profiles.
 - **More emitters:** JSON schema, TypeScript and a Markdown contract reference.
 - **Mapping:** a Mapster emitter and reverse maps.
 - **Tooling:** a `dotnet modelwright` tool for write and verify.
