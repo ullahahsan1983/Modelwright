@@ -42,7 +42,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 First public release.
 
-### Added â core
+### Added — core
 
 - `ModelProfile`, `ProfileBuilder`, `ModelBuilder<T>`, `PropertyBuilder<T>`: fluent, expression-based
   configuration with opt-in exposure, aliases, documentation, required/nullable, type overrides,
@@ -53,14 +53,14 @@ First public release.
   `NamedTypeRef` for types known only by name (e.g. hand-written classes),
   collections, dictionaries, `MapType`, `ExternalType`, custom `ITypeConvention`s.
 - Model conventions (`IModelConvention`) and validators (`IContractValidator`) with built-in
-  checks for duplicate names, invalid identifiers and empty models; diagnostics `MW0000`â`MW0012`.
+  checks for duplicate names, invalid identifiers and empty models; diagnostics `MW0000`–`MW0012`.
 - `ModelwrightRunner` with write and verify modes, line-ending-insensitive comparison,
   stale generated-file detection/deletion, and a readable `RunResult` report.
 - `Modelwright.CSharp`: C# emitter with Newtonsoft.Json and System.Text.Json dialects, file-scoped or
   block namespaces, partial/sealed classes, keyword or CLR type names, collection and binary styles,
   nullable reference type annotations, XML docs, custom attributes, keyword escaping.
 
-### Added â mapping (AutoMapper)
+### Added — mapping (AutoMapper)
 
 - Mapping metadata in the builder and the IR: `PropertyBuilder.MapFrom(x => x.A.B)` (member path,
   also gives computed properties a source), `NotMapped()`, `MapManually()`;
@@ -70,7 +70,7 @@ First public release.
   naming convention) as a partial class with a `Configure{Model}` partial-method hook per map and
   `ConfigureAdditionalMaps()` for hand-written configuration; diagnostics `MWAM001`, `MWAM002`.
 
-### Added â distribution
+### Added — distribution
 
 - Apache-2.0 license, package metadata (project and repository URLs, release notes), Source Link and
   symbol packages.
