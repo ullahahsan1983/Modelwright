@@ -17,7 +17,8 @@ public class IsolationTests
         typeof(AutoMapperProfileEmitter).Assembly.GetName().Name!,
         typeof(JsonSchema.JsonSchemaEmitter).Assembly.GetName().Name!,
         typeof(TypeScript.TypeScriptEmitter).Assembly.GetName().Name!,
-        typeof(Markdown.MarkdownEmitter).Assembly.GetName().Name!
+        typeof(Markdown.MarkdownEmitter).Assembly.GetName().Name!,
+        typeof(Mapster.MapsterRegisterEmitter).Assembly.GetName().Name!
     ];
 
     [Theory]

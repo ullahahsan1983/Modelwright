@@ -24,6 +24,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `Modelwright.Markdown`: Markdown contract reference (one table per model and enum, linked).
 - `ContractSet.Enums`: the enums used by a contract set, with members and values.
 - The sample emits JSON Schema, TypeScript and Markdown for V2.
+- `Modelwright.Mapster`: Mapster `IRegister` emitter (`Map`, `Ignore`, partial-method hooks), the counterpart
+  of the AutoMapper emitter.
+- Reverse maps: `ReverseMaps` on the AutoMapper and Mapster emitters generates contract → source maps with a
+  `Configure{Model}Reverse` hook (AutoMapper: validated with `MemberList.Source`). Properties that cannot be
+  written back are skipped.
+- `Modelwright.Mapping.MappingPlan`: language-neutral forward and reverse mapping analysis for mapping emitters.
 
 ## [1.1.0] - 2026-12-08
 

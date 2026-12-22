@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using Modelwright.Emit;
+using Modelwright.Mapping;
 using Modelwright.Metadata;
 
 namespace Modelwright.AutoMapper;
@@ -14,7 +16,8 @@ namespace Modelwright.AutoMapper;
 /// A property whose contract name equals its source member is left to AutoMapper's naming convention;
 /// renamed properties and <c>MapFrom</c> paths become <c>MapFrom</c> member options, <c>NotMapped</c>
 /// properties become <c>Ignore</c>, and <c>MapManually</c> properties are left to the hand-written
-/// <c>Configure{Model}</c> hook. Reverse maps and other custom logic belong in the hooks.
+/// <c>Configure{Model}</c> hook. Models selected by <see cref="AutoMapperEmitterOptions.ReverseMaps"/> also get a
+/// contract → source map validated against the contract (<c>MemberList.Source</c>).
 /// </remarks>
 public sealed class AutoMapperProfileEmitter : IEmitter
 {
@@ -109,6 +112,11 @@ public sealed class AutoMapperProfileEmitter : IEmitter
             {
                 if (i > 0) Line("");
                 WriteMap(models[i]);
+                if (options.ReverseMaps(models[i]))
+                {
+                    Line("");
+                    WriteReverseMap(models[i]);
+                }
             }
             if (options.Hooks)
             {
@@ -125,6 +133,10 @@ public sealed class AutoMapperProfileEmitter : IEmitter
                     Line("");
                     Line($"/// <summary>Hand-written configuration of the {EscapeXml(model.Name)} map.</summary>");
                     Line($"partial void {HookName(model)}(IMappingExpression<{SourceTypeName(model)}, {DestinationTypeName(model)}> map);");
+                    if (!options.ReverseMaps(model)) continue;
+                    Line("");
+                    Line($"/// <summary>Hand-written configuration of the reverse {EscapeXml(model.Name)} map.</summary>");
+                    Line($"partial void {HookName(model)}Reverse(IMappingExpression<{DestinationTypeName(model)}, {SourceTypeName(model)}> map);");
                 }
                 Line("");
                 Line("/// <summary>Hand-written maps that are not generated.</summary>");
@@ -139,50 +151,85 @@ public sealed class AutoMapperProfileEmitter : IEmitter
         {
             var members = new List<string>();
             var manual = new List<string>();
-            foreach (var property in model.Properties)
+            foreach (var mapping in MappingPlan.Forward(model))
             {
+                var property = mapping.Property;
                 var dest = $"dest => dest.{Identifier(property.Name)}";
-                switch (property.Mapping)
+                switch (mapping.Kind)
                 {
-                    case MappingKind.Ignore:
+                    case ForwardMappingKind.Ignore:
                         members.Add($".ForMember({dest}, opt => opt.Ignore())");
                         break;
-                    case MappingKind.Manual:
+                    case ForwardMappingKind.Manual:
                         manual.Add(property.Name);
                         break;
-                    default:
-                        if (property.SourcePath.Count == 0)
-                        {
-                            context.Diagnostics.Warning(AutoMapperDiagnosticCodes.NoMappingSource,
-                                "Computed property has no mapping source; declare MapFrom, NotMapped or MapManually.",
-                                model.Name, property.Name);
-                            break;
-                        }
-                        if (property.SourcePath.Count == 1 && property.SourcePath[0].Name == property.Name) break;
-                        var path = string.Join(".", property.SourcePath.Select(m => Identifier(m.Name)));
-                        members.Add($".ForMember({dest}, opt => opt.MapFrom(src => src.{path}))");
+                    case ForwardMappingKind.Missing:
+                        context.Diagnostics.Warning(AutoMapperDiagnosticCodes.NoMappingSource,
+                            "Computed property has no mapping source; declare MapFrom, NotMapped or MapManually.",
+                            model.Name, property.Name);
+                        break;
+                    case ForwardMappingKind.Path:
+                        members.Add($".ForMember({dest}, opt => opt.MapFrom(src => src.{Path(mapping.SourcePath)}))");
                         break;
                 }
             }
 
-            if (manual.Count > 0)
+            WriteManual(model, manual, HookName(model));
+            WriteCreateMap($"CreateMap<{SourceTypeName(model)}, {DestinationTypeName(model)}>()", Variable(model), HookName(model), members);
+        }
+
+        // Contract → source. Validated against the contract (MemberList.Source): every contract property is
+        // written back or explicitly skipped, while source members outside the contract are left alone.
+        private void WriteReverseMap(ContractModel model)
+        {
+            var members = new List<string>();
+            var manual = new List<string>();
+            var hook = HookName(model) + "Reverse";
+            foreach (var mapping in MappingPlan.Reverse(model))
             {
-                if (options.Hooks)
+                var property = mapping.Property;
+                var src = $"src => src.{Identifier(property.Name)}";
+                switch (mapping.Kind)
                 {
-                    Line($"// Mapped in {HookName(model)}: {string.Join(", ", manual)}");
-                }
-                else
-                {
-                    foreach (var name in manual)
-                    {
-                        context.Diagnostics.Warning(AutoMapperDiagnosticCodes.ManualMappingWithoutHooks,
-                            "Property is mapped manually but hooks are disabled.", model.Name, name);
-                    }
+                    case ReverseMappingKind.Member:
+                        members.Add($".ForMember(dest => dest.{Identifier(mapping.SourceMember!.Name)}, opt => opt.MapFrom({src}))");
+                        break;
+                    case ReverseMappingKind.Manual:
+                        // A hand-written MapFrom expression does not count as using the contract member.
+                        manual.Add(property.Name);
+                        members.Add($".ForSourceMember({src}, opt => opt.DoNotValidate())");
+                        break;
+                    case ReverseMappingKind.NotReversible:
+                        if (mapping.SourceMember is { } member)
+                            members.Add($".ForMember(dest => dest.{Identifier(member.Name)}, opt => opt.Ignore())");
+                        members.Add($".ForSourceMember({src}, opt => opt.DoNotValidate())");
+                        break;
                 }
             }
 
-            var create = $"CreateMap<{SourceTypeName(model)}, {DestinationTypeName(model)}>()";
-            var variable = options.Hooks ? $"var {Variable(model)} = " : "";
+            WriteManual(model, manual, hook);
+            WriteCreateMap($"CreateMap<{DestinationTypeName(model)}, {SourceTypeName(model)}>(MemberList.Source)",
+                Variable(model, "ReverseMap"), hook, members);
+        }
+
+        private void WriteManual(ContractModel model, List<string> manual, string hook)
+        {
+            if (manual.Count == 0) return;
+            if (options.Hooks)
+            {
+                Line($"// Mapped in {hook}: {string.Join(", ", manual)}");
+                return;
+            }
+            foreach (var name in manual)
+            {
+                context.Diagnostics.Warning(AutoMapperDiagnosticCodes.ManualMappingWithoutHooks,
+                    "Property is mapped manually but hooks are disabled.", model.Name, name);
+            }
+        }
+
+        private void WriteCreateMap(string create, string variableName, string hook, List<string> members)
+        {
+            var variable = options.Hooks ? $"var {variableName} = " : "";
             if (members.Count == 0)
             {
                 Line($"{variable}{create};");
@@ -195,13 +242,15 @@ public sealed class AutoMapperProfileEmitter : IEmitter
                     Line(members[i] + (i == members.Count - 1 ? ";" : ""));
                 _depth--;
             }
-            if (options.Hooks) Line($"{HookName(model)}({Variable(model)});");
+            if (options.Hooks) Line($"{hook}({variableName});");
         }
+
+        private static string Path(IReadOnlyList<MemberInfo> path) => string.Join(".", path.Select(m => Identifier(m.Name)));
 
         private static string HookName(ContractModel model) => "Configure" + model.Name;
 
-        private static string Variable(ContractModel model) =>
-            char.ToLowerInvariant(model.Name[0]) + model.Name[1..] + "Map";
+        private static string Variable(ContractModel model, string suffix = "Map") =>
+            char.ToLowerInvariant(model.Name[0]) + model.Name[1..] + suffix;
 
         private string DestinationTypeName(ContractModel model) =>
             $"global::{options.DestinationNamespace}.{Identifier(model.Name)}";

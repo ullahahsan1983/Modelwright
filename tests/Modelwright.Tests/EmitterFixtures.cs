@@ -22,6 +22,16 @@ public static class EmitterFixtures
         p.Model<Domain.Task>(m => m.Named("WorkItem").Properties(x => x.Code, x => x.Done));
     }
 
+    public static void Ledger(ProfileBuilder p) => p.Model<Ledger>(m =>
+    {
+        m.Property(x => x.Id);
+        m.Property(x => x.Owner).As("Holder");
+        m.Property(x => x.Balance).MapManually();
+        m.Property(x => x.Display);
+        m.Computed<string>("DetailsValue").MapFrom(x => x.Details.Value);
+        m.Computed<string>("Owner").NotMapped();
+    });
+
     public static (IReadOnlyDictionary<string, string> Files, DiagnosticBag Diagnostics) Emit(IEmitter emitter, Action<ProfileBuilder>? configure = null)
     {
         var set = Contracts.BuildClean(new InlineProfile(configure ?? Orders, "Orders"));
