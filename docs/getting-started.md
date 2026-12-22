@@ -70,8 +70,8 @@ public class OrdersV2 : OrdersV1
 ```csharp
 public static ModelwrightRunner CreateRunner(string sampleDirectory) =>
     new ModelwrightRunner(sampleDirectory)
-        .Add(new OrdersV1(), job => job.Emit(CSharp("Sample.Api.V1"), "Generated/V1"))
-        .Add(new OrdersV2(), job => job.Emit(CSharp("Sample.Api.V2"), "Generated/V2"));
+        .Add(new OrdersV1(), job => job.Emit(CSharp("Sample.Api.V1"), "Generated/V1").Snapshot("Contracts"))
+        .Add(new OrdersV2(), job => job.Emit(CSharp("Sample.Api.V2"), "Generated/V2").Snapshot("Contracts"));
 
 private static CSharpEmitter CSharp(string ns) => new(o =>
 {
@@ -81,7 +81,9 @@ private static CSharpEmitter CSharp(string ns) => new(o =>
 });
 ```
 
-Output directories are relative to the root passed to the runner.
+Output directories are relative to the root passed to the runner. `Snapshot("Contracts")` keeps a
+contract snapshot per profile; with `profile.Policy(...)` (the sample uses `AdditiveOnly` for V1 and
+`Strict` for V2) every run rejects changes the policy does not allow. See [compatibility](compatibility.md).
 
 ## 5. Generate and verify
 

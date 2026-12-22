@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Modelwright.Compatibility;
 
 namespace Modelwright.Metadata;
 
@@ -15,15 +16,33 @@ public sealed class ContractSet
 
     /// <summary>Creates a contract set.</summary>
     public ContractSet(string profileName, IReadOnlyList<ContractModel> models)
+        : this(profileName, models, CompatibilityPolicy.Unrestricted, [])
+    {
+    }
+
+    /// <summary>Creates a contract set with a compatibility policy and accepted breaking changes.</summary>
+    public ContractSet(
+        string profileName,
+        IReadOnlyList<ContractModel> models,
+        CompatibilityPolicy policy,
+        IReadOnlyList<BreakingChangeAcceptance> acceptedBreakingChanges)
     {
         ProfileName = profileName;
         Models = models;
+        Policy = policy;
+        AcceptedBreakingChanges = acceptedBreakingChanges;
         _byName = new Dictionary<string, ContractModel>(StringComparer.Ordinal);
         foreach (var model in models) _byName.TryAdd(model.Name, model);
     }
 
     /// <summary>Name of the profile this set was built from.</summary>
     public string ProfileName { get; }
+
+    /// <summary>Changes allowed against the committed contract snapshot.</summary>
+    public CompatibilityPolicy Policy { get; }
+
+    /// <summary>Changes accepted although <see cref="Policy"/> rejects them.</summary>
+    public IReadOnlyList<BreakingChangeAcceptance> AcceptedBreakingChanges { get; }
 
     /// <summary>Models in declaration order.</summary>
     public IReadOnlyList<ContractModel> Models { get; }

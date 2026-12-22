@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Modelwright.Compatibility;
 using Modelwright.Diagnostics;
 using Modelwright.Emit;
 using Modelwright.IO;
@@ -113,10 +114,23 @@ public sealed class JobBuilder
 {
     internal List<(IEmitter Emitter, string OutputDirectory)> Emitters { get; } = [];
 
+    internal string? SnapshotDirectory { get; private set; }
+
     /// <summary>Emits the profile with <paramref name="emitter"/> into <paramref name="outputDirectory"/> (relative to the runner root, or absolute).</summary>
     public JobBuilder Emit(IEmitter emitter, string outputDirectory)
     {
         Emitters.Add((emitter, outputDirectory));
+        return this;
+    }
+
+    /// <summary>
+    /// Keeps the contract snapshot <c>&lt;Profile&gt;.contract.json</c> in <paramref name="outputDirectory"/>
+    /// (relative to the runner root, or absolute). Each run compares the profile with the committed snapshot
+    /// and applies the profile's compatibility policy before anything is written.
+    /// </summary>
+    public JobBuilder Snapshot(string outputDirectory)
+    {
+        SnapshotDirectory = outputDirectory;
         return this;
     }
 }
@@ -216,6 +230,24 @@ public sealed class ModelwrightRunner
             }
         }
 
+        if (job.SnapshotDirectory is { } snapshotDirectory)
+        {
+            var directory = Path.GetFullPath(Path.Combine(_root, snapshotDirectory));
+            directories.Add(directory);
+            var path = Path.GetFullPath(Path.Combine(directory, ContractSnapshot.FileName(contracts.ProfileName)));
+            var snapshot = ContractSnapshot.From(contracts);
+
+            if (TryReadSnapshot(path, bag, out var previous))
+                CompatibilityChecker.Check(previous, snapshot, contracts.AcceptedBreakingChanges, bag);
+            if (!outputs.TryAdd(path, ContractSnapshotJson.Write(snapshot, context.GeneratedMarker)))
+                bag.Error(DiagnosticCodes.DuplicateOutputFile, $"'{Relative(path)}' is produced more than once (contract snapshot).");
+        }
+        else if (contracts.Policy != CompatibilityPolicy.Unrestricted || contracts.AcceptedBreakingChanges.Count > 0)
+        {
+            bag.Warning(DiagnosticCodes.NoSnapshot,
+                "The profile sets a compatibility policy or accepts breaking changes, but the job keeps no contract snapshot: add job.Snapshot(directory).");
+        }
+
         if (bag.HasErrors) return [];
 
         var results = new List<FileResult>();
@@ -263,6 +295,24 @@ public sealed class ModelwrightRunner
             return new FileResult(relative, FileStatus.Updated);
         }
         return new FileResult(relative, FileStatus.Outdated, FirstDifference(existing, content));
+    }
+
+    // False only when the file exists but cannot be read; a missing snapshot (first run) yields null.
+    private bool TryReadSnapshot(string path, DiagnosticBag bag, out ContractSnapshot? snapshot)
+    {
+        snapshot = null;
+        if (!_fileSystem.FileExists(path)) return true;
+        try
+        {
+            snapshot = ContractSnapshotJson.Read(_fileSystem.ReadAllText(path));
+            return true;
+        }
+        catch (FormatException ex)
+        {
+            bag.Error(DiagnosticCodes.InvalidSnapshot,
+                $"Contract snapshot '{Relative(path)}' cannot be read: {ex.Message} Restore it from version control.");
+            return false;
+        }
     }
 
     private string Relative(string path) => Path.GetRelativePath(_root, path).Replace('\\', '/');

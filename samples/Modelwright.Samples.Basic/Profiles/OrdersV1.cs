@@ -1,3 +1,4 @@
+using Modelwright.Compatibility;
 using Modelwright.Samples.Basic.Domain;
 
 namespace Modelwright.Samples.Basic.Profiles;
@@ -9,6 +10,9 @@ public class OrdersV1 : ModelProfile
     {
         // byte[] travels as Base64 text in this contract.
         profile.MapType<byte[], string>();
+
+        // Published contract: only additive changes are allowed against Contracts/OrdersV1.contract.json.
+        profile.Policy(CompatibilityPolicy.AdditiveOnly);
 
         profile.Model<Order>(m =>
         {

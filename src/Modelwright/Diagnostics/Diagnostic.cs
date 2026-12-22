@@ -103,4 +103,16 @@ public static class DiagnosticCodes
     public const string DuplicateOutputFile = "MW0011";
     /// <summary>An emitter threw an exception.</summary>
     public const string EmitterFailed = "MW0012";
+    /// <summary>A contract change the profile's compatibility policy rejects.</summary>
+    public const string BreakingChange = "MW0020";
+    /// <summary>A contract change the policy allows (informational).</summary>
+    public const string ContractChanged = "MW0021";
+    /// <summary>A rejected change accepted with <c>AcceptBreakingChange</c>.</summary>
+    public const string BreakingChangeAccepted = "MW0022";
+    /// <summary>An <c>AcceptBreakingChange</c> entry that matches no rejected change.</summary>
+    public const string UnusedAcceptance = "MW0023";
+    /// <summary>The committed contract snapshot cannot be read.</summary>
+    public const string InvalidSnapshot = "MW0024";
+    /// <summary>A policy or acceptance is configured but the job writes no contract snapshot.</summary>
+    public const string NoSnapshot = "MW0025";
 }

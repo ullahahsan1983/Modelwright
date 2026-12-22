@@ -5,7 +5,9 @@ Generated files are committed. CI proves they are up to date by running the same
 
 - any profile has an error diagnostic;
 - a generated file is missing or its content differs (line endings are ignored);
-- a file carrying the profile's generated marker is no longer produced (stale).
+- a file carrying the profile's generated marker is no longer produced (stale);
+- the profile changed in a way its [compatibility policy](compatibility.md) rejects (`MW0020`), when
+  the job keeps a contract snapshot.
 
 ## As a test (recommended)
 

@@ -51,7 +51,7 @@ public static class ContractResolver
                 EmptyAnnotations.Copy(model.Annotations)));
         }
 
-        var set = new ContractSet(profile.Name, models);
+        var set = new ContractSet(profile.Name, models, profile.Policy, profile.AcceptedBreakingChanges.ToList());
         foreach (var validator in BuiltInValidators.All.Concat(profile.Validators))
             validator.Validate(set, diagnostics);
         return set;
