@@ -27,8 +27,8 @@ dotnet add package Modelwright.Markdown     # Markdown contract reference (optio
 dotnet tool install Modelwright.Tool        # dotnet modelwright write|verify (optional; needs a tool manifest)
 ```
 
-Current version: 1.2.0 (core with contract snapshots and compatibility policies; C#, AutoMapper, Mapster,
-JSON Schema, TypeScript and Markdown emitters). See the [roadmap](#roadmap).
+Current version: 1.3.0 (core with contract snapshots and compatibility policies; C#, AutoMapper, Mapster,
+JSON Schema, TypeScript and Markdown emitters; the `dotnet modelwright` tool). See the [roadmap](#roadmap).
 
 ## 30-second example
 

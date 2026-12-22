@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-21
+
 ### Added
 
 - `Modelwright.Tool`: the `dotnet modelwright write|verify` tool. It builds the project with the profiles, loads it
@@ -94,7 +96,8 @@ First public release.
 - GitHub Actions: CI build and test on Linux and Windows; tag-triggered release to nuget.org (Trusted
   Publishing) and GitHub releases.
 
-[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/ullahahsan1983/Modelwright/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/ullahahsan1983/Modelwright/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ullahahsan1983/Modelwright/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ullahahsan1983/Modelwright/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ullahahsan1983/Modelwright/releases/tag/v1.0.0
